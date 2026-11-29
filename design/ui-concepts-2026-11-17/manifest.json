@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-17",
+  "tool": "built-in image_gen",
+  "status": "visual concepts, not implemented gameplay",
+  "images": [
+    {
+      "id": "01",
+      "name": "灯塔港湾",
+      "file": "images/01-lighthouse.png",
+      "source": "images/01-lighthouse.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2740426,
+      "sha256": "ee77ff6fa9df0cad2682fdf79231df12251562076747abe6cbd7919ff215b892"
+    },
+    {
+      "id": "02",
+      "name": "白昼民防",
+      "file": "images/02-civil_defense.png",
+      "source": "images/02-civil_defense.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2764287,
+      "sha256": "cdd00a6af149232d2b1113ba20a47da53d5b3cc3b66d1255801fa9e617a7f15c"
+    },
+    {
+      "id": "03",
+      "name": "赤锈隔离",
+      "file": "images/03-rust_quarantine.png",
+      "source": "images/03-rust_quarantine.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2849851,
+      "sha256": "308ffcec2510013dd5828d83a53dee5ea0c56b41d5eb65d84f079800a70e7bdc"
+    },
+    {
+      "id": "04",
+      "name": "极夜观测",
+      "file": "images/04-polar_observatory.png",
+      "source": "images/04-polar_observatory.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 2600288,
+      "sha256": "14c7841e332b51ac19b607d95b8d65db616fba9c6d5e97681a619b246343bf12"
+    },
+    {
+      "id": "05",
+      "name": "归乡手册",
+      "file": "images/05-homeward_fieldbook.png",
+      "source": "images/05-homeward_fieldbook.png",
+      "width": 1672,
+      "height": 941,
+      "bytes": 3216172,
+      "sha256": "83f18c0cad3a2a84346a1efa97a456a59067e6e20cebf329eb342ca3bbeb0d90"
+    }
+  ],
+  "game_source_verification": {
+    "baseline": "4.2.2",
+    "files_checked": 55,
+    "changed": []
+  }
+}

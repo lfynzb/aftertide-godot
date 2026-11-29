@@ -1,0 +1,13 @@
+"AppBuild"
+{
+    "AppID" "@APP_ID@"
+    "Desc" "Homeward 4.0 macOS - preview manifest only"
+    "Preview" "1"
+    "SetLive" ""
+    "ContentRoot" "@MAC_CONTENT_ROOT@"
+    "BuildOutput" "@BUILD_OUTPUT@"
+    "Depots"
+    {
+        "@MAC_DEPOT_ID@" "depot_mac.vdf"
+    }
+}

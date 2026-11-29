@@ -1,0 +1,15 @@
+"DepotBuildConfig"
+{
+    "DepotID" "@MAC_DEPOT_ID@"
+    "ContentRoot" "@MAC_CONTENT_ROOT@"
+    "FileMapping"
+    {
+        "LocalPath" "@MAC_BUNDLE@/*"
+        "DepotPath" "@MAC_BUNDLE@/"
+        "Recursive" "1"
+    }
+    "FileExclusion" "*.log"
+    "FileExclusion" "*.bak"
+    "FileExclusion" "*/.DS_Store"
+    "FileExclusion" "steam_appid.txt"
+}

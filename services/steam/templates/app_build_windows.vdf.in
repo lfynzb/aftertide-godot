@@ -1,0 +1,13 @@
+"AppBuild"
+{
+    "AppID" "@APP_ID@"
+    "Desc" "Homeward 4.0 Windows - OPTIONAL, unverified target"
+    "Preview" "1"
+    "SetLive" ""
+    "ContentRoot" "@WINDOWS_CONTENT_ROOT@"
+    "BuildOutput" "@BUILD_OUTPUT@"
+    "Depots"
+    {
+        "@WINDOWS_DEPOT_ID@" "depot_windows.vdf"
+    }
+}

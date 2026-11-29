@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>余潮信标 · 元素觉醒设计预览</title>
+<style>
+@font-face {
+  font-family: Aftertide;
+  src: url("../assets/NotoSansCJKsc-Regular.otf") format("opentype");
+  font-display: swap;
+}
+@font-face {
+  font-family: Harbor;
+  src: url("../assets/ui/harbor_atlas/HarborSerif.otf") format("opentype");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --ink: #eee7d6;
+  --muted: #b2bdb5;
+  --line: #3a5551;
+  --base: #151f20;
+  --accent: #f3a060;
+  --on-accent: #25170f;
+  --scene: url("../assets/ui/aftertide/attunement/fire.jpg");
+  font: 15px/1.5 Aftertide, "PingFang SC", sans-serif;
+  background: #0d1718;
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #0f1a1a; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+.header {
+  background: linear-gradient(90deg, #0f201f 22%, #10201ff7 47%, #122524ed),
+    url("../assets/ui/harbor_atlas/title-pier.jpg") center 44% / cover;
+  border-bottom: 1px solid #37504a;
+}
+.header-inner {
+  max-width: 1660px; min-height: 77px; margin: auto; padding-inline: 44px;
+  display: flex; gap: clamp(22px, 4vw, 66px); align-items: center;
+}
+.brand { font: 26px/1.1 Harbor, Aftertide, serif; white-space: nowrap; letter-spacing: .08em; }
+.brand small { display: block; margin-top: 7px; color: #b9b3a0; font: 10px/1.1 Harbor, serif; letter-spacing: .32em; }
+.nav { display: flex; gap: clamp(16px, 2.8vw, 45px); align-self: stretch; align-items: center; color: #c2c9bf; white-space: nowrap; }
+.nav span { display: grid; height: 100%; align-items: center; position: relative; }
+.nav .current { color: #ffc399; }
+.nav .current::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: #ffb185; }
+.credits { margin-left: auto; padding-left: 20px; border-left: 1px solid var(--line); color: #ffd2aa; white-space: nowrap; }
+main {
+  min-height: calc(100vh - 78px);
+  background: linear-gradient(90deg, #0d181be3 0%, #0e191d84 44%, #0d1719dd 100%),
+    linear-gradient(0deg, #101d1e 0%, transparent 47%), var(--scene) center / cover;
+}
+.inner { max-width: 1660px; margin: auto; padding: 29px 44px 40px; }
+.heading { display: flex; align-items: center; gap: 24px; margin-bottom: 19px; }
+h1 { font-family: Harbor, Aftertide, serif; font-size: 36px; font-weight: 500; letter-spacing: .06em; }
+.heading::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #7f6953, transparent 92%); opacity: .74; }
+.workspace { display: grid; grid-template-columns: minmax(192px, 224px) minmax(0, 1fr) minmax(245px, 295px); gap: 15px; }
+.panel { border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(155deg, #1b2d2ef5, #101c1df2); }
+.armory, .quote { padding: 17px 16px; min-width: 0; }
+.panel-title { display: flex; align-items: baseline; gap: 8px; color: var(--ink); font-size: 18px; font-weight: 600; }
+.panel-title span { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 400; }
+.armory .panel-title { padding-bottom: 13px; border-bottom: 1px solid #47605a8c; }
+.weapon-list { margin-top: 12px; display: grid; gap: 10px; }
+.weapon-option {
+  display: block; width: 100%; padding: 9px 10px 10px; text-align: left;
+  background: #142526; border: 1px solid #3b5650; border-radius: 7px;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+.weapon-option:hover { transform: translateX(3px); background: #203333; }
+.weapon-option[aria-pressed="true"] {
+  border-color: var(--accent); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 15%, #182728), #182728);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.weapon-option strong, .weapon-option small { display: block; }
+.weapon-option strong { font-size: 14px; font-weight: 600; }
+.weapon-option small { margin-top: 3px; color: var(--muted); font-size: 11px; }
+.weapon-option canvas { width: 100%; height: 36px; display: block; margin-bottom: 6px; }
+.empty-list { padding-top: 16px; font-size: 13px; line-height: 1.85; color: var(--muted); }
+.center { display: grid; min-width: 0; grid-template-rows: auto minmax(392px, 1fr) auto; gap: 12px; }
+.elements { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.element {
+  min-width: 0; min-height: 60px; border-radius: 7px; border: 1px solid #45605a;
+  background: #192b2ce8; display: flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap;
+  transition: transform 160ms ease, background 160ms ease;
+}
+.element:hover { transform: translateY(-3px); background: #29403f; }
+.element[aria-pressed="true"] {
+  border-color: var(--accent); color: var(--accent); box-shadow: inset 0 -2px var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, #192729);
+}
+.gem {
+  display: inline-block; flex: none; width: 25px; aspect-ratio: 3/5;
+  background: url("../assets/ui/aftertide/attunement/gems.png") calc(var(--gem) * 25%) 50% / 500% 100% no-repeat;
+  filter: drop-shadow(0 2px 5px #0009);
+}
+.hero { min-width: 0; min-height: 425px; isolation: isolate; overflow: hidden; position: relative; border-color: #775640; }
+.hero::before {
+  content: ""; z-index: -3; position: absolute; inset: 0;
+  background: linear-gradient(180deg, #0d161bf2 0%, #131d20b0 25%, #1a201e24 65%, #141a1bde 100%), var(--scene) 38% 57% / cover;
+}
+.hero::after {
+  content: ""; z-index: -2; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 49% 67%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%);
+}
+.hero-head { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; padding: 24px 24px 0; }
+.hero-head p { color: #cbd0c1; font-size: 13px; margin-top: 5px; }
+.hero h2 { font: 500 31px/1.2 Harbor, Aftertide, serif; letter-spacing: .04em; }
+.rank-mark {
+  flex: none; display: grid; text-align: center; gap: 3px; min-width: 62px; padding: 6px 7px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 62%, #2d241d); border-radius: 5px;
+  color: var(--accent); background: #151c1cbd; font: 22px/1.1 Harbor, serif;
+}
+.rank-mark small { font: 10px/1.3 Aftertide, sans-serif; color: var(--ink); }
+.sigil {
+  position: absolute; z-index: -1; left: 50%; top: 53%; transform: translate(-50%, -50%);
+  width: min(48%, 310px); aspect-ratio: 1; border-radius: 50%; opacity: .72;
+  border: 1px solid color-mix(in srgb, var(--accent) 51%, transparent);
+  box-shadow: inset 0 0 24px color-mix(in srgb, var(--accent) 13%, transparent), 0 0 17px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.sigil::before, .sigil::after { content: ""; position: absolute; border-radius: 50%; }
+.sigil::before {
+  inset: 7%; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: repeating-conic-gradient(color-mix(in srgb, var(--accent) 35%, transparent) 0deg 1deg, transparent 1deg 10deg);
+  mask: radial-gradient(circle, transparent 69%, black 69.2%);
+}
+.sigil::after { inset: 15%; border: 1px dashed color-mix(in srgb, var(--accent) 48%, transparent); }
+.hero-weapon {
+  position: absolute; left: 8%; top: 49%; width: 84%; height: auto;
+  transform: translateY(-50%) rotate(-7deg); filter: drop-shadow(0 18px 17px #130e09) drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 34%, transparent));
+}
+.gem-stand { position: absolute; left: 50%; bottom: 8.5%; width: 130px; height: 106px; transform: translateX(-50%); display: grid; justify-items: center; align-items: start; }
+.gem-stand .gem { width: 43px; filter: drop-shadow(0 0 14px var(--accent)); z-index: 1; }
+.gem-stand::after {
+  content: ""; position: absolute; top: 60%; width: 100%; height: 26px; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  box-shadow: inset 0 0 13px color-mix(in srgb, var(--accent) 29%, transparent), 0 0 22px color-mix(in srgb, var(--accent) 37%, transparent);
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 45%, transparent), transparent 68%);
+}
+.motes { position: absolute; inset: 0; pointer-events: none; }
+.mote { position: absolute; height: var(--size); width: var(--size); border-radius: 50%; color: var(--accent); background: currentColor; box-shadow: 0 0 9px currentColor; transform: translate(var(--dx), var(--dy)); opacity: var(--opacity); }
+.hero[data-empty="true"] .hero-weapon { display: none; }
+.hero[data-empty="true"] .gem-stand { bottom: 25%; height: 160px; }
+.hero[data-empty="true"] .gem-stand .gem { width: 73px; }
+.hero[data-empty="true"] .gem-stand::after { top: 68%; }
+.hero[data-empty="true"] .rank-mark { visibility: hidden; }
+.timeline { padding: 14px 18px 13px; }
+.timeline h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+.stages { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); position: relative; }
+.stages::before { content: ""; position: absolute; top: 17px; left: 9%; right: 9%; height: 1px; background: #567069; }
+.stage { z-index: 1; border: 0; padding: 0 3px; background: none; display: grid; justify-items: center; gap: 5px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.stage span { width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center; border: 1px solid #5b716a; background: #1b292a; font: 16px Harbor, serif; color: var(--ink); transition: transform 140ms ease; }
+.stage:hover span { transform: translateY(-3px); }
+.stage[data-status="done"] span { border-color: color-mix(in srgb, var(--accent) 67%, #344c47); color: var(--accent); }
+.stage[data-status="current"] span { border-color: var(--accent); }
+.stage[aria-pressed="true"] { color: var(--accent); }
+.stage[aria-pressed="true"] span { color: var(--on-accent); background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 17%, transparent); }
+.quote { display: flex; flex-direction: column; padding: 19px 18px; }
+.quote h2 { margin-bottom: 17px; }
+.compare {
+  display: flex; align-items: center; justify-content: space-between; gap: 5px;
+  border: 1px solid #52635a; border-radius: 7px; padding: 13px 10px; background: #26362ff0;
+}
+.compare span { font-weight: 500; white-space: nowrap; font-size: 15px; }
+.compare .arrow { color: #a4ac9d; margin: auto; }
+.compare strong { color: var(--accent); text-align: right; font-weight: 600; }
+.metrics { margin: 15px 0 0; }
+.metric { padding: 11px 0; border-bottom: 1px solid #49625a83; }
+.metric dt { color: #c4cdc0; font-size: 12px; }
+.metric dd { margin: 3px 0 0; font-family: Harbor, Aftertide, serif; font-size: 22px; color: var(--accent); }
+.metric dd small { color: #a0ada2; font-size: 14px; margin-right: 9px; }
+.effect { margin-top: 15px; font-size: 13px; }
+.effect strong { color: var(--ink); }
+.effect p { color: #bac6ba; margin-top: 5px; line-height: 1.85; }
+.payment { margin-top: auto; padding-top: 24px; }
+.inventory {
+  display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #52635a; border-radius: 6px;
+  background: #101c1bd9; min-height: 48px; font-size: 13px;
+}
+.inventory .gem { width: 19px; }
+.inventory b { color: var(--ink); margin-left: auto; font: 19px Harbor, serif; white-space: nowrap; }
+.inventory b.short { color: #ffb4a1; }
+.action {
+  background: var(--accent); color: var(--on-accent); border: 1px solid color-mix(in srgb, var(--accent) 67%, white);
+  border-radius: 6px; min-height: 44px; width: 100%; font-weight: 700;
+  box-shadow: inset 0 1px 0 #fff5; transition: filter 140ms ease;
+}
+.action:hover { filter: brightness(1.13); }
+.action:disabled { background: #213532; border-color: #435b52; color: #b1bdb4; box-shadow: none; filter: none; }
+.payment .action { margin-top: 12px; }
+.payment p { min-height: 1.55em; margin-top: 8px; color: #c4cfc4; font-size: 11px; text-align: center; }
+dialog { color: var(--ink); background: #1b2c2b; border: 1px solid var(--accent); border-radius: 10px; padding: 24px; width: min(390px, 92vw); }
+dialog::backdrop { background: #071212b8; }
+dialog p { margin-block: 12px 17px; color: var(--muted); }
+dialog form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+dialog .cancel { background: #142524; border: 1px solid #567069; border-radius: 6px; }
+.hero.pulse .sigil { animation: awaken 620ms ease-out; }
+@keyframes awaken { 25% { opacity: 1; filter: brightness(2.3); transform: translate(-50%,-50%) scale(1.08); } }
+@media (min-width: 1200px) and (min-height: 860px) {
+  .center { grid-template-rows: 64px minmax(445px, calc(100vh - 421px)) auto; }
+}
+@media (max-width: 1070px) {
+  .header-inner, .inner { padding-inline: 26px; }
+  .header-inner { gap: 28px; }
+  .nav { gap: 16px; }
+  .workspace { grid-template-columns: 174px minmax(0, 1fr) 222px; gap: 10px; }
+  .element { gap: 2px; padding-inline: 2px; font-size: 13px; }
+  .element .gem { width: 18px; }
+  .quote, .armory { padding-inline: 12px; }
+  .hero-head { padding: 17px 15px 0; }
+  .hero h2 { font-size: 26px; }
+}
+@media (max-width: 840px) {
+  .nav { overflow: hidden; }
+  .credits { display: none; }
+  .workspace { grid-template-columns: 166px minmax(0,1fr); }
+  .quote { grid-column: 2; }
+  .armory { grid-row: span 2; }
+}
+@media (max-width: 550px) {
+  .header-inner, .inner { padding-inline: 16px; }
+  .header-inner { min-height: 64px; gap: 25px; }
+  .nav span:not(.current) { display: none; }
+  .inner { padding-block: 18px 23px; }
+  .heading { margin-bottom: 13px; }
+  h1 { font-size: 30px; }
+  .workspace { display: flex; flex-direction: column; }
+  .weapon-list { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; }
+  .weapon-option { padding-inline: 5px; }
+  .weapon-option strong { font-size: 11px; }
+  .center { grid-template-rows: auto minmax(283px, 1fr) auto; }
+  .hero { min-height: 283px; }
+  .sigil { width: 54%; }
+  .gem-stand { height: 68px; }
+  .gem-stand .gem { width: 25px; }
+  .gem-stand::after { width: 74%; height: 15px; }
+  .element { min-height: 47px; }
+  .timeline { padding-inline: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">余潮信标<small>AFTERTIDE</small></div>
+    <nav class="nav" aria-label="游戏导航示意">
+      <span>大厅</span><span>挑战</span><span>仓库</span><span class="current">养成</span>
+      <span>收藏</span><span>商店</span><span>战绩</span><span>设置</span>
+    </nav>
+    <div class="credits">100.02 万金币</div>
+  </div>
+</header>
+<main>
+  <div class="inner">
+    <div class="heading"><h1>元素觉醒</h1></div>
+    <div class="workspace">
+      <section class="panel armory" aria-labelledby="weapon-heading">
+        <h2 class="panel-title" id="weapon-heading">可觉醒武器 <span>+100</span></h2>
+        <div class="weapon-list" id="weapon-list"></div>
+        <p class="empty-list" id="empty-list" hidden>将枪械或近战武器强化至 +100 后，可在这里进行元素觉醒。</p>
+      </section>
+      <section class="center" aria-label="元素与阶位预览">
+        <div class="elements" id="elements" role="group" aria-label="选择元素"></div>
+        <article class="panel hero" id="hero">
+          <div class="hero-head">
+            <div><h2 id="weapon-name"></h2><p id="weapon-note"></p></div>
+            <div class="rank-mark"><span id="rank-mark"></span><small>预览</small></div>
+          </div>
+          <div class="sigil" aria-hidden="true"></div>
+          <div class="motes" id="motes" aria-hidden="true"></div>
+          <canvas width="1400" height="320" class="hero-weapon" id="hero-weapon" aria-hidden="true"></canvas>
+          <div class="gem-stand" aria-hidden="true"><span id="hero-gem" class="gem"></span></div>
+        </article>
+        <section class="panel timeline" aria-labelledby="stage-heading">
+          <h3 id="stage-heading">觉醒阶位</h3>
+          <div class="stages" id="stages" role="group" aria-label="预览阶位"></div>
+        </section>
+      </section>
+      <aside class="panel quote" aria-labelledby="quote-heading">
+        <h2 class="panel-title" id="quote-heading">觉醒详情</h2>
+        <div class="compare" aria-live="polite">
+          <span id="compare-current"></span><span class="arrow" aria-hidden="true">→</span><strong id="compare-target"></strong>
+        </div>
+        <dl class="metrics">
+          <div class="metric"><dt id="conversion-label"></dt><dd id="conversion"></dd></div>
+          <div class="metric"><dt id="bonus-label"></dt><dd id="bonus"></dd></div>
+        </dl>
+        <div class="effect"><strong id="effect-name"></strong><p id="effect-text"></p></div>
+        <div class="payment">
+          <div class="inventory"><span class="gem" id="cost-gem" aria-hidden="true"></span><span id="cost-label"></span><b id="cost"></b></div>
+          <button type="button" class="action" id="submit"></button>
+          <p id="payment-note"></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<dialog id="confirm">
+  <h2 class="panel-title">确认觉醒</h2>
+  <p id="confirm-info"></p>
+  <form method="dialog">
+    <button class="cancel" value="cancel">取消</button>
+    <button class="action" value="apply">确认</button>
+  </form>
+</dialog>
+<script>
+const assets = "../assets/";
+const elements = [
+  {id:"fire", name:"火焰", ink:"#f3a060", stock:26, effect:"燃烧", description:"额外火焰伤害的 60% 分四次燃烧结算。"},
+  {id:"frost", name:"冰霜", ink:"#a6dff5", stock:12, effect:"减速", description:"命中使目标移速降低 37%，持续 1.8 秒。"},
+  {id:"thunder", name:"雷电", ink:"#e8ce79", stock:8, effect:"电弧", description:"命中后串联至最多两名邻近敌人。"},
+  {id:"gale", name:"飓风", ink:"#a3d7bc", stock:17, effect:"击退", description:"命中会击退普通敌人。"},
+  {id:"dark", name:"暗黑", ink:"#d0a6fd", stock:5, effect:"击杀爆炸", description:"击败敌人后，对周围敌人造成亡者生命上限 10% 的伤害。"}
+];
+const stages = [
+  {mark:"I", name:"一阶", cost:10, conversion:0, bonus:20},
+  {mark:"II", name:"二阶", cost:15, conversion:50, bonus:20},
+  {mark:"III", name:"三阶", cost:20, conversion:100, bonus:20},
+  {mark:"IV", name:"四阶", cost:30, conversion:100, bonus:50},
+  {mark:"V", name:"五阶", cost:50, conversion:100, bonus:100}
+];
+const weapons = [
+  {name:"巴雷特 M82", place:"主武器", skin:"鎏金日冕", path:"weapons/barrett_sunforge.png", crop:[1208,173,1186,278], element:0, level:2},
+  {name:"天使之剑", place:"仓库", path:"weapons/relic_melee.png", crop:[371,38,270,121], element:-1, level:0},
+  {name:"死神镰刀", place:"仓库", path:"weapons/relic_melee.png", crop:[31,20,264,116], element:4, level:1}
+];
+const get = id => document.getElementById(id);
+const empty = new URLSearchParams(location.search).has("empty");
+let selectedWeapon = empty ? -1 : 0;
+let selectedElement = 0;
+let previewStage = empty ? 1 : 3;
+
+const paint = (canvas, weapon) => {
+  const sequence = (Number(canvas.dataset.draw) || 0) + 1;
+  canvas.dataset.draw = sequence;
+  const pen = canvas.getContext("2d");
+  pen.clearRect(0,0,canvas.width,canvas.height);
+  if (!weapon) return;
+  const draw = () => {
+    if (Number(canvas.dataset.draw) !== sequence) return;
+    const [x,y,width,height] = weapon.crop;
+    const scale = Math.min(canvas.width / width, canvas.height / height);
+    const w = width * scale, h = height * scale;
+    pen.drawImage(weapon.image,x,y,width,height,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+  };
+  if (weapon.image.complete && weapon.image.naturalWidth) draw();
+  else weapon.image.addEventListener("load",draw,{once:true});
+};
+const makeButton = (css, handler) => {
+  const button = document.createElement("button");
+  button.className = css;
+  button.type = "button";
+  button.addEventListener("click",handler);
+  return button;
+};
+const gem = (index) => {
+  const sprite = document.createElement("span");
+  sprite.className = "gem";
+  sprite.style.setProperty("--gem",index);
+  sprite.setAttribute("aria-hidden","true");
+  return sprite;
+};
+const progression = () => {
+  const weapon = weapons[selectedWeapon];
+  const level = weapon?.element === selectedElement ? weapon.level : 0;
+  return {weapon,level,next:Math.min(level+1,5)};
+};
+const select = (weaponIndex, elementIndex) => {
+  selectedWeapon = weaponIndex;
+  selectedElement = elementIndex;
+  previewStage = progression().next;
+  render();
+};
+const weaponButtons = empty ? [] : weapons.map((weapon,index) => {
+  weapon.image = new Image();
+  weapon.image.src = assets + weapon.path;
+  const button = makeButton("weapon-option",() => select(index, weapon.element < 0 ? selectedElement : weapon.element));
+  const thumbnail = document.createElement("canvas");
+  thumbnail.width = 340; thumbnail.height = 72; thumbnail.setAttribute("aria-hidden", "true");
+  const title = document.createElement("strong");
+  title.textContent = weapon.name;
+  const detail = document.createElement("small");
+  button.append(thumbnail,title,detail);
+  get("weapon-list").append(button);
+  paint(thumbnail,weapon);
+  return {button,detail};
+});
+const elementButtons = elements.map((element,index) => {
+  const button = makeButton("element",() => select(selectedWeapon,index));
+  const label = document.createElement("span");
+  label.textContent = element.name;
+  button.append(gem(index),label);
+  get("elements").append(button);
+  return button;
+});
+const stageButtons = stages.map((stage,index) => {
+  const button = makeButton("stage",() => { previewStage = index+1; render(); });
+  const mark = document.createElement("span");
+  mark.textContent = stage.mark;
+  const caption = document.createElement("small");
+  button.append(mark,caption);
+  get("stages").append(button);
+  return {button,caption};
+});
+for (let index=0; index<25; index++) {
+  const particle = document.createElement("i");
+  particle.className = "mote";
+  particle.style.left = (13 + (index*37)%76) + "%";
+  particle.style.top = (28 + (index*13)%53) + "%";
+  particle.style.setProperty("--size", (index%5===0 ? 3 : 1.5)+"px");
+  particle.style.setProperty("--dx", (index%7-3)+"px");
+  particle.style.setProperty("--dy", (index%9-4)+"px");
+  particle.style.setProperty("--opacity", .22+(index%7)*.085);
+  get("motes").append(particle);
+}
+let renderedWeapon;
+function render() {
+  const {weapon,level,next} = progression();
+  const element = elements[selectedElement];
+  const stock = empty ? 0 : element.stock;
+  const stage = stages[previewStage-1];
+  const before = stages[level-1];
+  document.documentElement.style.setProperty("--accent",element.ink);
+  document.documentElement.style.setProperty("--on-accent",selectedElement===0 ? "#25170f" : "#16211f");
+  document.documentElement.style.setProperty("--scene",`url("../assets/ui/aftertide/attunement/${element.id}.jpg")`);
+  get("empty-list").hidden = !empty;
+  get("hero").dataset.empty = String(!weapon);
+  get("weapon-name").textContent = weapon ? weapon.name + " +100" : "待选择武器";
+  const current = weapon?.level ? stages[weapon.level-1].name + elements[weapon.element].name : "未觉醒";
+  get("weapon-note").textContent = weapon ? [weapon.skin, "当前 " + current].filter(Boolean).join(" · ") : "选择元素和阶位可查看效果";
+  if (renderedWeapon !== weapon) {
+    paint(get("hero-weapon"),weapon);
+    renderedWeapon = weapon;
+  }
+  get("rank-mark").textContent = stage.mark;
+  for (const target of ["hero-gem","cost-gem"]) get(target).style.setProperty("--gem",selectedElement);
+  for (const [index,{button,detail}] of weaponButtons.entries()) {
+    const item = weapons[index];
+    detail.textContent = item.place + (item.level ? " · " + stages[item.level-1].name + elements[item.element].name : " · 未觉醒");
+    button.setAttribute("aria-pressed",String(selectedWeapon===index));
+  }
+  elementButtons.forEach((button,index) => button.setAttribute("aria-pressed",String(selectedElement===index)));
+  stageButtons.forEach(({button,caption},index) => {
+    const rank = index+1;
+    const status = rank === level ? "current" : rank < level ? "done" : "locked";
+    button.dataset.status = status;
+    button.setAttribute("aria-pressed",String(previewStage===rank));
+    caption.textContent = status==="current" ? "当前" : status==="done" ? "已达成" : stages[index].cost + " 枚";
+    button.setAttribute("aria-label", stages[index].name + "，" + caption.textContent);
+  });
+  get("compare-current").textContent = weapon ? current : "—";
+  get("compare-target").textContent = stage.name + element.name;
+  get("conversion-label").textContent = "转为" + element.name + "伤害";
+  get("bonus-label").textContent = "附加" + element.name + "伤害";
+  get("conversion").innerHTML = (before && before.conversion!==stage.conversion ? `<small>${before.conversion}% →</small>` : "") + stage.conversion + "%";
+  get("bonus").innerHTML = (before && before.bonus!==stage.bonus ? `<small>+${before.bonus}% →</small>` : "") + "+" + stage.bonus + "%";
+  get("effect-name").textContent = element.effect;
+  get("effect-text").textContent = element.description;
+  get("cost-label").textContent = element.name + "核心";
+  get("cost").textContent = level===5 ? stock + " 枚" : stock + " / " + stage.cost;
+  get("cost").classList.toggle("short",level!==5 && stock<stage.cost);
+  const isReplacement = weapon?.level && weapon.element!==selectedElement;
+  const submit = get("submit");
+  submit.textContent = !weapon ? "选择武器后觉醒" : level===5 ? "已满阶" : previewStage<=level ? "已达成" :
+    previewStage>next ? "逐阶解锁" : isReplacement ? "更换元素" : level ? "升至"+stage.name : "一阶觉醒";
+  submit.disabled = !weapon || level===5 || previewStage!==next || stock<stage.cost;
+  get("payment-note").textContent = !weapon ? "需一把 +100 武器" : previewStage>next ? "需先完成" + stages[next-1].name :
+    isReplacement ? "更换后从一阶开始" : level===5 || previewStage<=level ? "" :
+    stock<stage.cost ? "还差 " + (stage.cost-stock) + " 枚" : "将消耗 " + stage.cost + " 枚核心";
+}
+get("submit").addEventListener("click",() => {
+  const {weapon} = progression();
+  const stage = stages[previewStage-1];
+  const element = elements[selectedElement];
+  get("confirm-info").textContent = `为 ${weapon.name} 觉醒${stage.name}${element.name}，消耗 ${stage.cost} 枚核心。`;
+  if (weapon.level && weapon.element!==selectedElement) get("confirm-info").textContent += "会替换原有的元素觉醒。";
+  get("confirm").returnValue = "";
+  get("confirm").showModal();
+});
+get("confirm").addEventListener("close",() => {
+  if (get("confirm").returnValue !== "apply") return;
+  const {weapon} = progression();
+  elements[selectedElement].stock -= stages[previewStage-1].cost;
+  weapon.element = selectedElement;
+  weapon.level = previewStage;
+  previewStage = progression().next;
+  render();
+  const hero = get("hero");
+  hero.classList.remove("pulse");
+  requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add("pulse")));
+});
+render();
+</script>
+</body>
+</html>

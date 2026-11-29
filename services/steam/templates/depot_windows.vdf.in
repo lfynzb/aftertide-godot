@@ -1,0 +1,15 @@
+"DepotBuildConfig"
+{
+    "DepotID" "@WINDOWS_DEPOT_ID@"
+    "ContentRoot" "@WINDOWS_CONTENT_ROOT@"
+    "FileMapping"
+    {
+        "LocalPath" "*"
+        "DepotPath" "."
+        "Recursive" "1"
+    }
+    "FileExclusion" "*.log"
+    "FileExclusion" "*.bak"
+    "FileExclusion" "*.pdb"
+    "FileExclusion" "steam_appid.txt"
+}

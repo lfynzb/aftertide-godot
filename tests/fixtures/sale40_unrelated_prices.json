@@ -1,0 +1,246 @@
+{
+  "ammo": {
+    "0": 222,
+    "1": 582,
+    "2": 1662,
+    "3": 4542,
+    "4": 12642,
+    "5": 36042
+  },
+  "currency": {
+    "COIN32-BILLION": 1000000000,
+    "COIN32-HUNDREDMILLION": 100000000,
+    "COIN32-MILLION": 1000000,
+    "COIN32-TENMILLION": 10000000,
+    "COIN40-200M": 200000000,
+    "COIN40-300M": 300000000,
+    "COIN40-500M": 500000000,
+    "COIN40-800M": 800000000
+  },
+  "fees": {
+    "dam/black": 8000,
+    "dam/confidential": 2000,
+    "dam/normal": 0,
+    "harbor/black": 15000,
+    "harbor/confidential": 5000,
+    "harbor/normal": 1800,
+    "heaven/black": 30000,
+    "heaven/despair": 65000,
+    "heaven/no_return": 120000,
+    "hell/black": 22000,
+    "hell/despair": 48000,
+    "hell/no_return": 90000,
+    "lab/black": 11000,
+    "lab/confidential": 3200,
+    "lab/normal": 800
+  },
+  "growth": {
+    "health": {
+      "desc": "每级生命上限 +10，最高300。",
+      "max": 20,
+      "name": "生命"
+    },
+    "recovery": {
+      "desc": "每级体力恢复速度 +10%。",
+      "max": 5,
+      "name": "体力恢复"
+    },
+    "speed": {
+      "desc": "每级移动速度 +5%。",
+      "max": 5,
+      "name": "移速"
+    },
+    "stamina": {
+      "desc": "每级体力上限 +15，最高175。",
+      "max": 5,
+      "name": "体力"
+    }
+  },
+  "loadouts": {
+    "blue_3": 187573,
+    "gold_5": 22925875,
+    "purple_4": 3268473
+  },
+  "offers": {
+    "adrenaline": 50,
+    "akm": 13500,
+    "ammo_12g": 110,
+    "ammo_12g_r1": 290,
+    "ammo_12g_r2": 830,
+    "ammo_12g_r3": 2270,
+    "ammo_12g_r4": 6320,
+    "ammo_12g_r5": 18020,
+    "ammo_338": 110,
+    "ammo_338_r1": 290,
+    "ammo_338_r2": 830,
+    "ammo_338_r3": 2270,
+    "ammo_338_r4": 6320,
+    "ammo_338_r5": 18020,
+    "ammo_45": 110,
+    "ammo_45_r1": 290,
+    "ammo_45_r2": 830,
+    "ammo_45_r3": 2270,
+    "ammo_45_r4": 6320,
+    "ammo_45_r5": 18020,
+    "ammo_50bmg": 110,
+    "ammo_50bmg_r1": 290,
+    "ammo_50bmg_r2": 830,
+    "ammo_50bmg_r3": 2270,
+    "ammo_50bmg_r4": 6320,
+    "ammo_50bmg_r5": 18020,
+    "ammo_556": 110,
+    "ammo_556_r1": 290,
+    "ammo_556_r2": 830,
+    "ammo_556_r3": 2270,
+    "ammo_556_r4": 6320,
+    "ammo_556_r5": 18020,
+    "ammo_57": 110,
+    "ammo_57_r1": 290,
+    "ammo_57_r2": 830,
+    "ammo_57_r3": 2270,
+    "ammo_57_r4": 6320,
+    "ammo_57_r5": 18020,
+    "ammo_762": 110,
+    "ammo_762_r1": 290,
+    "ammo_762_r2": 830,
+    "ammo_762_r3": 2270,
+    "ammo_762_r4": 6320,
+    "ammo_762_r5": 18020,
+    "ammo_762n": 110,
+    "ammo_762n_r1": 290,
+    "ammo_762n_r2": 830,
+    "ammo_762n_r3": 2270,
+    "ammo_762n_r4": 6320,
+    "ammo_762n_r5": 18020,
+    "ammo_9mm": 110,
+    "ammo_9mm_r1": 290,
+    "ammo_9mm_r2": 830,
+    "ammo_9mm_r3": 2270,
+    "ammo_9mm_r4": 6320,
+    "ammo_9mm_r5": 18020,
+    "ammo_arrow": 110,
+    "ammo_arrow_r1": 290,
+    "ammo_arrow_r2": 830,
+    "ammo_arrow_r3": 2270,
+    "ammo_arrow_r4": 6320,
+    "ammo_arrow_r5": 18020,
+    "armored_legs": 470,
+    "assault_rig": 470,
+    "aug": 27000,
+    "awm": 210000,
+    "axe": 245,
+    "ballistic_helmet": 470,
+    "bandage": 87,
+    "barrett_m82": 360000,
+    "bat": 245,
+    "benelli_m4": 112500,
+    "cap": 470,
+    "cargo_pack": 650,
+    "compound_bow": 3000,
+    "crowbar": 245,
+    "expedition_pack": 650,
+    "fire_axe": 245,
+    "g36c": 22500,
+    "glock17": 900,
+    "halberd": 245,
+    "helmet": 470,
+    "hiking_pack": 650,
+    "jacket": 470,
+    "katana": 245,
+    "knife": 245,
+    "ksg": 12000,
+    "light_pack": 650,
+    "light_rig": 470,
+    "m1911": 1200,
+    "m24": 31500,
+    "m249": 165000,
+    "m4a1": 18000,
+    "machete": 245,
+    "medkit": 50,
+    "military_pack": 650,
+    "modular_rig": 470,
+    "mosin": 5850,
+    "mp5": 3600,
+    "p226": 1800,
+    "p90": 67500,
+    "padded_legs": 470,
+    "painkiller": 50,
+    "plate_carrier": 470,
+    "regeneration": 50,
+    "reinforced_pack": 650,
+    "remington870": 3900,
+    "saiga12": 97500,
+    "scar_h": 135000,
+    "siege_rig": 470,
+    "sks": 4875,
+    "spear": 245,
+    "survey_pack": 650,
+    "svd": 24000,
+    "tactical_legs": 470,
+    "tactical_rig": 470,
+    "trauma_kit": 50,
+    "ump45": 4500,
+    "usp45": 2400,
+    "vector": 82500,
+    "vest": 470,
+    "war_hammer": 245
+  },
+  "stations": {
+    "armor_bench": {
+      "cost": {
+        "credits": 4000,
+        "materials": {}
+      },
+      "desc": "强化防护装具至 +100，扩展背包；所有装具型号可直接购买。",
+      "name": "装具工坊"
+    },
+    "construction_bench": {
+      "cost": {
+        "credits": 8000,
+        "materials": {}
+      },
+      "desc": "制作高效创伤药剂与重型弹药；枪械配件及芯片需探索获得。",
+      "name": "科技工坊"
+    },
+    "med_bench": {
+      "cost": {
+        "credits": 2500,
+        "materials": {}
+      },
+      "desc": "购买回血药品与临时增益药剂。",
+      "name": "医疗站"
+    },
+    "radio": {
+      "cost": {
+        "credits": 0,
+        "materials": {}
+      },
+      "desc": "选择专属行动地图、档位和风险。",
+      "name": "行动电台"
+    },
+    "recycler": {
+      "cost": {
+        "credits": 12000,
+        "materials": {}
+      },
+      "desc": "配合对应工坊，整组重洗未锁定词条；锁定勾选免费，洗练总价包含锁定词条维护费。",
+      "name": "精密重铸台"
+    },
+    "stash": {
+      "cost": {
+        "credits": 0,
+        "materials": {}
+      },
+      "desc": "不限格子的基地仓储；基础补给商店免费开放，商品按标价购买。",
+      "name": "物资仓库"
+    },
+    "weapon_bench": {
+      "cost": {
+        "credits": 4500,
+        "materials": {}
+      },
+      "desc": "强化已穿戴武器至 +100；枪械与弹药可购买，配件需探索获得。",
+      "name": "武器工坊"
+    }
+  }
+}

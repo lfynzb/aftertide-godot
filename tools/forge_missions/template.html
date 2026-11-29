@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>余潮信标 · 神铸站任务合集</title>
+<style>
+:root{--bg:#0b171a;--surface:#112226;--deep:#0d1c1f;--edge:#2c4447;--ink:#f1eadb;--muted:#a9bcba;--accent:#efbb7b;--accent-ink:#152128;--tint:#242e2b;--peach:#f4ca9c;--focus:#b4deec;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 72% -20%,#274747 0%,transparent 61%),var(--bg);min-height:100vh}button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}button[hidden],[hidden]{display:none!important}.shell{max-width:1320px;margin:auto;padding:38px 37px 46px}.page-header{border-bottom:1px solid var(--edge);display:flex;align-items:flex-end;justify-content:space-between;gap:22px;padding-bottom:24px}.brand{color:var(--accent);font-size:.84rem;letter-spacing:.16em;margin:0 0 8px}h1,h2,h3,p{margin:0}h1{font:600 clamp(1.75rem,3.8vw,2.7rem)/1.18 "Songti SC","Noto Serif CJK SC",Georgia,serif;letter-spacing:.03em}.page-header p:last-child{margin-top:11px;color:var(--muted);line-height:1.55}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.action{padding:8px 13px;border:1px solid #476266;border-radius:6px;background:#1b3033;white-space:nowrap}.action:hover{background:#29444a}.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:650}.primary:hover{background:#ffd195}.status{min-height:1.3em;margin:8px 0;color:var(--muted);font-size:.84rem;text-align:right}.status[data-error=true]{color:#ffd3c1}
+.layout{display:grid;grid-template-columns:minmax(241px,285px) minmax(0,1fr);gap:25px;align-items:start}.sidebar{min-width:0;background:var(--deep);border:1px solid var(--edge);border-radius:12px;padding:15px}.nav-label{font-size:.81rem;font-weight:650;color:var(--muted);margin:0 0 8px}.region-nav{display:grid;gap:4px}.region-button,.chapter-button{width:100%;border:1px solid transparent;background:transparent;text-align:left;min-width:0;border-radius:6px}.region-button{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px}.region-button small{color:var(--muted);font-size:.72rem}.region-button:hover,.chapter-button:hover{background:#21383a}.region-button[aria-pressed=true],.chapter-button[aria-current=true]{border-color:#8f795a;background:#302e25;color:var(--accent);box-shadow:inset 3px 0 var(--accent)}.region-button[aria-pressed=true] small{color:var(--peach)}.chapter-nav{margin-top:15px;padding-top:14px;border-top:1px solid var(--edge);display:grid;gap:2px}.chapter-button{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;align-items:center;gap:6px;padding:7px 8px;line-height:1.35}.chapter-number{font-family:ui-monospace,monospace;color:var(--muted);font-size:.83rem}.chapter-button[aria-current=true] .chapter-number{color:var(--accent)}.type{font-size:.7rem;border-radius:4px;border:1px solid #3d585d;padding:2px 5px;color:#a9d8d8;white-space:nowrap}.type[data-kind=gun]{color:#e3cc9c}.type[data-kind=defense]{color:#bbdcae}.type[data-kind=boss]{color:#f2bca7}.chapter-title{font-size:.9rem;overflow-wrap:anywhere}
+.content{min-width:0}.region-summary{margin:0 0 14px;border-left:3px solid #719997;padding:3px 0 4px 13px}.region-summary h2{font-size:1.02rem;margin-bottom:4px}.region-summary p{color:var(--muted);font-size:.9rem;line-height:1.5}.sheet{border:1px solid #3d5657;background:var(--surface);border-radius:12px;overflow:hidden}.sheet-header{background:linear-gradient(106deg,#263734,#162a2e 72%);padding:20px 23px 17px;border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:10px}.meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.81rem;margin-bottom:7px}.sheet-header h2{font:600 1.85rem/1.25 "Songti SC","Noto Serif CJK SC",Georgia,serif;overflow-wrap:anywhere}.sheet-body{padding:19px 23px 23px}.brief{line-height:1.75;color:#e9e5d8;font-size:1.02rem}.section-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin-top:22px}.section{border-top:1px solid var(--edge);padding-top:12px;margin-top:20px}.section-grid .section{margin-top:0}.section h3,.evidence h3{font-size:.91rem;color:var(--accent);font-weight:650;margin-bottom:7px}.section ul,.section ol{margin:0;padding-left:1.15rem;line-height:1.65;font-size:.9rem}.section li+li{margin-top:4px}.section li::marker{color:#8fb8b6}.reward-list{display:flex;flex-wrap:wrap;gap:6px;padding:0!important;list-style:none}.reward-list li{border:1px solid #526262;border-radius:5px;background:#203335;padding:4px 8px;margin:0!important}.evidence{margin-top:21px;border:1px solid #5b665a;border-radius:8px;background:#192b2b;padding:0 13px}.evidence summary{cursor:pointer;padding:11px 0;color:var(--peach);font-size:.87rem;font-weight:650}.clue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.clue{padding:12px;background:#263532;border:1px solid #4b5e54;border-radius:6px;font-size:.86rem;line-height:1.55;overflow-wrap:anywhere;white-space:pre-line}.clue strong{display:block;color:var(--peach);margin-bottom:6px}.answer{font-variant-numeric:tabular-nums;font-weight:650;color:var(--peach);padding:9px 0 12px;margin:0}.chapter-paging{display:flex;justify-content:space-between;gap:8px;margin-top:13px}.chapter-paging button:disabled{opacity:.42;cursor:default}.note{margin-top:14px;font-size:.86rem;color:var(--muted);line-height:1.55}
+.field{display:grid;gap:6px;margin-bottom:13px;color:#c7d4d0;font-size:.89rem}.field input,.field textarea,.field select{color:var(--ink);width:100%;background:#102025;padding:9px 10px;border:1px solid #49656a;border-radius:5px;line-height:1.5}.field textarea{resize:vertical;min-height:67px}.edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.clue-editor{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;align-items:start;margin-top:9px}.clue-editor .action{margin-top:24px}.edit-evidence{padding-top:13px;margin-top:4px;border-top:1px solid var(--edge)}.edit-evidence h3{font-size:.93rem}.edit-evidence .note{margin:0 0 9px}.edit-evidence .actions{margin:0 0 15px}
+@media(max-width:860px){.shell{padding:23px 17px 28px}.layout{grid-template-columns:211px minmax(0,1fr);gap:12px}.sidebar{padding:10px}.sheet-header,.sheet-body{padding-left:14px;padding-right:14px}.clue-grid{grid-template-columns:1fr}}
+@media(max-width:645px){.page-header{align-items:flex-start;flex-direction:column;gap:14px;padding-bottom:11px}.layout{display:block}.sidebar{margin-bottom:12px}.region-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.region-button{font-size:.86rem;padding:7px 8px}.region-button small{display:none}.chapter-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.chapter-button{display:block;text-align:center;padding:6px 1px}.chapter-title{display:block;font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chapter-button .type{display:none}.region-summary{margin-bottom:10px}.section-grid,.edit-grid{grid-template-columns:1fr;gap:12px}.edit-grid{gap:0}.sheet-header h2{font-size:1.38rem}.clue-editor{grid-template-columns:1fr auto}.clue-editor .field:nth-child(2){grid-area:2/1/3/3}.clue-editor .action{grid-area:1/2}.status{text-align:left}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="page-header">
+    <div><p class="brand">余潮信标 · 五座神铸站</p><h1>任务重制稿</h1><p>五个战区，共五十章。首通装备直接领取，地区专弹可在商店的黑市补充。</p></div>
+    <div class="actions"><button class="action" id="import-button" type="button">导入 JSON</button><button class="action primary" id="export-button" type="button">导出 JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+  </header>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="nav-label" id="regions-label">战区档案</p><nav class="region-nav" id="regions" aria-labelledby="regions-label"></nav>
+      <nav class="chapter-nav" id="chapters" aria-label="任务章节"></nav>
+    </aside>
+    <div class="content">
+      <div class="region-summary" id="region-summary"></div>
+      <article class="sheet" aria-labelledby="chapter-heading">
+        <div class="sheet-header"><div><div class="meta" id="chapter-meta"></div><h2 id="chapter-heading"></h2></div><button class="action" id="edit-button" type="button" aria-controls="editor" aria-expanded="false">编辑本章</button></div>
+        <div class="sheet-body" id="preview"></div>
+        <form class="sheet-body" id="editor" hidden></form>
+      </article>
+      <div class="chapter-paging"><button class="action" id="prev" type="button">← 上一章</button><button class="action" id="next" type="button">下一章 →</button></div>
+      <p class="note">任务案卷用于审阅。编辑时会尝试保存在当前浏览器，导出 JSON 可备份、转交或稍后导入。</p>
+    </div>
+  </div>
+  <noscript>请在支持 JavaScript 的浏览器中打开，以查看并编辑五十章任务。</noscript>
+</main>
+<script id="initial-data" type="application/json">__FORGE_MISSION_DATA__</script>
+<script id="migration-052" type="application/json">__FORGE_MIGRATION_052__</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const initial = JSON.parse(byId('initial-data').textContent);
+const migration052 = JSON.parse(byId('migration-052').textContent);
+const expectedRegions = initial.regions.map(region => region.id);
+const storageKey = 'aftertide-forge-mission-draft-v1';
+const titles = {puzzle:'解谜',gun:'限枪',defense:'地区挑战',boss:'首领'};
+function element(tag, className, content) {
+  const child = document.createElement(tag);
+  if (className) child.className = className;
+  if (content !== undefined) child.textContent = content;
+  return child;
+}
+const isTextList = value => Array.isArray(value) && value.every(line => typeof line === 'string');
+function valid(data) {
+  if (data?.schema_version !== 1 || typeof data.title !== 'string' || !Array.isArray(data.regions)) return false;
+  if (data.rules_revision !== undefined && (!Number.isSafeInteger(data.rules_revision) || data.rules_revision < 1)) return false;
+  const ids = new Set(data.regions.map(region => region?.id));
+  return ids.size === data.regions.length && expectedRegions.every(id => ids.has(id)) &&
+    data.regions.every(region => {
+      if (!region || !['id','name','station','element','story','signal'].every(key => typeof region[key] === 'string')) return false;
+      if (!Array.isArray(region.missions) || !region.missions.length) return false;
+      const chapters = new Set(region.missions.map(mission => mission?.chapter));
+      if (chapters.size !== region.missions.length) return false;
+      const original = initial.regions.find(candidate => candidate.id === region.id);
+      if (original && !original.missions.every(mission => chapters.has(mission.chapter))) return false;
+      return region.missions.every(mission =>
+        Number.isSafeInteger(mission?.chapter) && mission.chapter > 0 && Object.hasOwn(titles, mission.kind) &&
+        ['title','location','briefing','answer'].every(key => typeof mission[key] === 'string') &&
+        ['objectives','constraints','solution','rewards'].every(key => isTextList(mission[key])) &&
+        Array.isArray(mission.clues) && mission.clues.every(clue => typeof clue?.location === 'string' && typeof clue.text === 'string'));
+    });
+}
+function upgradeDefaults(draft) {
+  if ((draft.rules_revision ?? 1) >= 2) return false;
+  for (const region of draft.regions) {
+    if (!Object.hasOwn(migration052, region.id)) continue;
+    for (const mission of region.missions) {
+      const fields = migration052[region.id][mission.chapter];
+      if (!fields) continue;
+      for (const [field, changes] of Object.entries(fields)) {
+        for (const [oldLine, replacement] of Object.entries(changes)) {
+          const index = mission[field].indexOf(oldLine);
+          if (index < 0) continue;
+          if (replacement === null) mission[field].splice(index, 1);
+          else mission[field][index] = replacement;
+        }
+      }
+    }
+  }
+  draft.rules_revision = 2;
+  return true;
+}
+let data = structuredClone(initial);
+let selection = {region:expectedRegions[0],chapter:1};
+let editing = false;
+function tell(message, error = false) {
+  const status = byId('status');
+  status.textContent = message;
+  status.dataset.error = String(error);
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (valid(saved?.data)) {
+    data = saved.data;
+    if (data.regions.find(region => region.id === saved.selection?.region)?.missions.some(mission => mission.chapter === saved.selection.chapter)) selection = saved.selection;
+    if (upgradeDefaults(data)) save('已恢复草稿并更新旧版默认规则。');
+    else tell('已恢复此浏览器里的草稿。');
+  }
+} catch (_) { tell('浏览器无法读取本地草稿，仍可编辑并导出。'); }
+function save(message) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({data,selection}));
+    if (message) tell(message);
+  } catch (_) { tell('浏览器无法保存草稿，请使用「导出 JSON」。', true); }
+}
+function currentRegion() { return data.regions.find(region => region.id === selection.region); }
+function currentMission() { return currentRegion().missions.find(mission => mission.chapter === selection.chapter); }
+function select(region, chapter, focusId) {
+  selection = {region,chapter};
+  save();
+  render();
+  if (focusId) byId(focusId)?.focus({preventScroll:true});
+}
+function typeLabel(kind) {
+  const badge = element('span','type',titles[kind]);
+  badge.dataset.kind = kind;
+  return badge;
+}
+function addSection(parent, title, entries, listTag = 'ul', listClass = '') {
+  const section = element('section','section');
+  section.append(element('h3','',title));
+  const list = element(listTag,listClass);
+  for (const entry of entries.filter(line => line.trim())) list.append(element('li','',entry));
+  section.append(list);
+  parent.append(section);
+}
+function makeNav(region, mission) {
+  const regions = byId('regions');
+  const chapters = byId('chapters');
+  regions.replaceChildren();
+  chapters.replaceChildren();
+  for (const item of data.regions) {
+    const button = element('button','region-button');
+    button.type = 'button';
+    button.id = 'region-' + item.id;
+    button.setAttribute('aria-pressed',String(item.id === region.id));
+    button.append(element('span','',item.name),element('small','',item.station));
+    button.onclick = () => select(item.id,item.id === region.id ? mission.chapter : item.missions[0].chapter,button.id);
+    regions.append(button);
+  }
+  for (const item of region.missions) {
+    const button = element('button','chapter-button');
+    button.type = 'button';
+    button.id = 'chapter-' + item.chapter;
+    button.setAttribute('aria-current',String(item.chapter === mission.chapter));
+    button.append(element('span','chapter-number',String(item.chapter).padStart(2,'0')),element('span','chapter-title',item.title || '未命名'),typeLabel(item.kind));
+    button.onclick = () => select(region.id,item.chapter,button.id);
+    chapters.append(button);
+  }
+}
+function previewMission(region, mission) {
+  const preview = byId('preview');
+  const columns = element('div','section-grid');
+  addSection(columns,'行动目标',mission.objectives);
+  addSection(columns,'条件与结案',mission.constraints);
+  preview.replaceChildren(element('p','brief',mission.briefing),columns);
+  if (mission.kind === 'puzzle' || mission.clues.length) {
+    const evidence = element('details','evidence');
+    evidence.append(element('summary','','查看线索原文与解法'));
+    evidence.append(element('p','note','下面是一组示例。实装时，每趟行动会生成并保存本局的唯一解。'));
+    const clues = element('div','clue-grid');
+    for (const clue of mission.clues) {
+      const card = element('div','clue');
+      card.append(element('strong','',clue.location),document.createTextNode(clue.text));
+      clues.append(card);
+    }
+    evidence.append(clues);
+    addSection(evidence,'推导顺序',mission.solution,'ol');
+    if (mission.answer) evidence.append(element('p','answer','本例答案　'+mission.answer));
+    preview.append(evidence);
+  }
+  addSection(preview,'固定首通奖励',mission.rewards,'ul','reward-list');
+  if (mission.chapter === 10 && region.signal) preview.append(element('p','note',region.signal));
+}
+function editMission(mission) {
+  const editor = byId('editor');
+  editor.replaceChildren();
+  function field(parent, label, value, update, tag = 'input') {
+    const row = element('label','field',label);
+    const control = element(tag);
+    if (tag === 'select') for (const [key,title] of Object.entries(titles)) {
+      const option = element('option','',title);
+      option.value = key;
+      control.append(option);
+    }
+    control.value = value;
+    control.addEventListener('input',() => { update(control.value); save('已保存本地草稿。'); });
+    row.append(control);
+    parent.append(row);
+    return control;
+  }
+  function textField(parent,label,key,tag) { return field(parent,label,mission[key],value => { mission[key] = value; },tag); }
+  function listField(parent,label,key) { return field(parent,label,mission[key].join('\n'),value => { mission[key] = value.split('\n'); },'textarea'); }
+  const first = element('div','edit-grid');
+  textField(first,'任务名称','title').id = 'edit-title';
+  textField(first,'类型','kind','select');
+  editor.append(first);
+  textField(editor,'行动地点','location');
+  textField(editor,'简报','briefing','textarea');
+  const second = element('div','edit-grid');
+  listField(second,'行动目标（每行一项）','objectives');
+  listField(second,'条件与结案（每行一项）','constraints');
+  editor.append(second);
+  const evidence = element('section','edit-evidence');
+  evidence.append(element('h3','','线索与解法'));
+  evidence.append(element('p','note','每张纸条的位置和原文可单独修改。'));
+  mission.clues.forEach((clue,index) => {
+    const row = element('div','clue-editor');
+    const location = field(row,`线索 ${index + 1} 地点`,clue.location,value => { clue.location = value; });
+    location.id = 'clue-' + index;
+    field(row,'原文',clue.text,value => { clue.text = value; },'textarea');
+    const remove = element('button','action','删除');
+    remove.type = 'button';
+    remove.setAttribute('aria-label',`删除线索 ${index + 1}`);
+    remove.onclick = () => { mission.clues.splice(index,1); save('已删除此线索。'); editMission(mission); (byId('clue-'+index) || byId('add-clue')).focus(); };
+    row.append(remove);
+    evidence.append(row);
+  });
+  const add = element('button','action','＋ 添加线索');
+  add.type = 'button';
+  add.id = 'add-clue';
+  add.onclick = () => { mission.clues.push({location:'',text:''}); save('已添加空白线索。'); editMission(mission); byId('clue-' + (mission.clues.length - 1)).focus(); };
+  const actions = element('div','actions');
+  actions.append(add);
+  evidence.append(actions);
+  listField(evidence,'推导顺序（每行一步）','solution');
+  textField(evidence,'示例答案','answer');
+  editor.append(evidence);
+  listField(editor,'固定首通奖励（每行一项）','rewards');
+  const region = currentRegion();
+  const station = element('details','evidence');
+  station.append(element('summary','','编辑战区简介与终章录音'));
+  field(station,'战区简介',region.story,value => { region.story = value; },'textarea');
+  field(station,'终章录音',region.signal,value => { region.signal = value; },'textarea');
+  editor.append(station);
+}
+function render() {
+  const region = currentRegion();
+  const mission = currentMission();
+  makeNav(region,mission);
+  byId('region-summary').replaceChildren(element('h2','',`${region.name} · ${region.station}站`),element('p','',region.story));
+  byId('chapter-meta').replaceChildren(element('span','',`第 ${mission.chapter} 章`),typeLabel(mission.kind),element('span','',mission.location));
+  byId('chapter-heading').textContent = mission.title || '未命名任务';
+  const editButton = byId('edit-button');
+  editButton.textContent = editing ? '完成编辑' : '编辑本章';
+  editButton.classList.toggle('primary',editing);
+  editButton.setAttribute('aria-expanded',String(editing));
+  byId('preview').hidden = editing;
+  byId('editor').hidden = !editing;
+  if (editing) editMission(mission); else previewMission(region,mission);
+  const index = region.missions.indexOf(mission);
+  byId('prev').disabled = index === 0;
+  byId('next').disabled = index === region.missions.length - 1;
+}
+function stepChapter(offset) {
+  const missions = currentRegion().missions;
+  const next = missions[missions.indexOf(currentMission()) + offset];
+  if (next) select(selection.region,next.chapter,'chapter-'+next.chapter);
+}
+byId('prev').onclick = () => stepChapter(-1);
+byId('next').onclick = () => stepChapter(1);
+byId('edit-button').onclick = () => { editing = !editing; render(); if (editing) byId('edit-title').focus(); };
+byId('editor').addEventListener('submit',event => event.preventDefault());
+byId('export-button').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+  const link = element('a');
+  link.href = url;
+  link.download = '余潮信标-神铸站任务合集.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1500);
+  tell('已导出全部战区与任务。');
+};
+byId('import-button').onclick = () => byId('import-file').click();
+byId('import-file').onchange = async event => {
+  const input = event.target;
+  const file = input.files?.[0];
+  input.value = '';
+  if (!file) return;
+  try {
+    const incoming = JSON.parse(await file.text());
+    if (!valid(incoming)) throw new Error('schema');
+    if (JSON.stringify(data) !== JSON.stringify(initial) && !window.confirm('导入将替换当前草稿。确定继续？')) return;
+    const upgraded = upgradeDefaults(incoming);
+    data = incoming;
+    if (!currentRegion()?.missions.some(mission => mission.chapter === selection.chapter)) {
+      selection = {region:data.regions[0].id, chapter:data.regions[0].missions[0].chapter};
+    }
+    editing = false;
+    save(upgraded ? '已导入草稿并更新旧版默认规则。' : '已导入全部战区与任务。');
+    render();
+  } catch (_) { tell('导入失败，请选择由此任务合集导出的 JSON。',true); }
+};
+render();
+</script>
+</body>
+</html>

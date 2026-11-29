@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灯塔港湾 · 归途：雾岸界面与战区图册</title>
+<style>
+:root {color-scheme:dark;--sea:#11212a;--deep:#101a21;--paper:#e6dfcc;--muted:#a4b3b6;--line:#35474c;--brass:#edb962;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;--sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;}
+* {box-sizing:border-box}
+body {margin:0;background:var(--deep);color:var(--paper);font:15px/1.6 var(--sans)}
+button,a {font:inherit;color:inherit}
+button {cursor:pointer;border:0;background:none}
+button:disabled {opacity:.34;cursor:default}
+a {text-decoration:none}
+:focus-visible {outline:2px solid var(--brass);outline-offset:3px}
+.mast {padding:16px clamp(20px,4vw,72px);border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;background:var(--sea)}
+.mast strong {font:600 24px var(--serif);letter-spacing:.08em}
+.mast span,.folio {font-family:Georgia,var(--serif);letter-spacing:.18em;font-size:12px;color:var(--muted)}
+.mast a {margin-left:auto;color:var(--brass)}
+.work {display:grid;grid-template-columns:minmax(168px,214px) minmax(0,1fr);max-width:2080px;margin:auto}
+aside {border-right:1px solid var(--line);padding:28px 16px 24px clamp(16px,2.6vw,50px)}
+nav>h2 {font:600 14px var(--sans);color:var(--muted);letter-spacing:.12em;margin:20px 0 5px}
+nav>h2:first-child {margin-top:2px}
+nav a {display:block;line-height:1.4;padding:6px 0 6px 12px;border-left:2px solid transparent}
+nav a[aria-current="page"] {color:var(--brass);border-color:var(--brass)}
+nav a:hover,.text-link:hover {color:var(--brass)}
+main {min-width:0;padding:clamp(18px,2.5vw,42px) clamp(18px,3vw,58px) 40px;align-self:start}
+.headline,.tools,.caption,.actions {display:flex;align-items:center;gap:16px}
+.headline {justify-content:space-between;align-items:flex-end;margin-bottom:15px}
+.folio {font-variant-numeric:tabular-nums;color:var(--brass)}
+h1 {font:500 clamp(28px,3vw,52px)/1.14 var(--serif);margin:7px 0 0}
+.tools {gap:6px}
+.tools button,dialog button,.actions a {border:1px solid var(--line);padding:5px 12px;background:var(--sea)}
+.tools button:hover:enabled,dialog button:hover,.actions a:hover {border-color:var(--brass);color:var(--brass)}
+figure {margin:0}
+.plate {display:block;cursor:zoom-in;width:100%;padding:0;background:#0b1115;border:1px solid var(--line)}
+.plate img {display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain}
+.caption {align-items:flex-start;justify-content:space-between;margin:15px 0 0}
+.caption p {margin:0;max-width:46em;line-height:1.8}
+.actions {flex-shrink:0;gap:10px;font-size:13px}
+.note {color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin:22px 0 0;padding-top:10px}
+.small-nav {display:none}
+dialog {background:var(--deep);color:var(--paper);border:1px solid var(--line);padding:0;width:min(96vw,2300px);max-width:96vw;max-height:97vh}
+dialog::backdrop {background:rgba(5,10,13,.94)}
+.dialog-head {display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:12px}
+.dialog-head button {padding:3px 12px}
+.scroll {max-height:calc(94vh - 48px);overflow:auto;text-align:center;line-height:0;background:#070d10}
+.scroll img {width:auto;height:auto;max-width:100%;max-height:calc(94vh - 50px)}
+.scroll.actual img {max-width:none;max-height:none}
+@media(max-width:860px){.work{display:block}aside{display:none}.small-nav{display:block;width:100%;background:var(--sea);color:var(--paper);border:1px solid var(--line);padding:9px;margin:0 0 16px;font:inherit}.caption{display:block}.actions{margin-top:13px}.mast span{display:none}}
+@media(max-width:460px){.mast{padding:12px 16px}.mast strong{font-size:20px}.headline{gap:5px}.tools button{padding:4px 8px}main{padding:12px}.mast a{font-size:13px}}
+</style>
+<header class="mast"><strong>归途：雾岸</strong><span>HOMEWARD</span><a href="总览.png">整套总览 ↗</a></header>
+<div class="work">
+ <aside><nav id="index" aria-label="图册目录"></nav></aside>
+ <main>
+  <select id="picker" class="small-nav" aria-label="选择示意图"></select>
+  <div class="headline"><div><div id="folio" class="folio"></div><h1 id="title"></h1></div>
+   <div class="tools"><button type="button" id="previous" aria-label="上一张">←</button><button type="button" id="next" aria-label="下一张">→</button></div>
+  </div>
+  <figure><button class="plate" type="button" id="enlarge" aria-label="放大此图"><img id="art" alt=""></button>
+   <figcaption class="caption"><p id="description"></p><div class="actions"><a id="original" target="_blank" rel="noopener">打开原图 ↗</a></div></figcaption>
+  </figure>
+  <p class="note">灯塔港湾 · 端游 2D 视觉提案。图中物品数值、物品占格与战区路线供排版和美术参考，正式玩法取值以游戏为准。</p>
+ </main>
+</div>
+<dialog id="detail" aria-labelledby="modalName"><div class="dialog-head"><strong id="modalName"></strong><div><button id="actual" type="button">原始大小</button> <button id="done" type="button">关闭 ×</button></div></div><div class="scroll" id="scroll"><img id="detailArt" alt=""></div></dialog>
+<noscript><p><a href="总览.png">查看含所有画面的高清总览</a></p></noscript>
+<script src="plates.js"></script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const plates = [];
+for (const [chapter, items] of atlasSections) {
+  const heading = document.createElement('h2');
+  heading.textContent = chapter;
+  byId('index').append(heading);
+  const group = document.createElement('optgroup');
+  group.label = chapter;
+  byId('picker').append(group);
+  for (const [slug, title, caption] of items) {
+    const link = document.createElement('a');
+    link.href = '#' + slug;
+    link.textContent = title;
+    byId('index').append(link);
+    group.append(new Option(title, slug));
+    plates.push({chapter, slug, title, caption, link});
+  }
+}
+let current = 0;
+function setZoom(usePixels) {
+  byId('scroll').classList.toggle('actual', usePixels);
+  byId('actual').textContent = usePixels ? '适合窗口' : '原始大小';
+  byId('actual').setAttribute('aria-pressed', String(usePixels));
+}
+function draw() {
+  const found = plates.findIndex(plate => '#' + plate.slug === location.hash);
+  current = found < 0 ? 0 : found;
+  const plate = plates[current];
+  const image = 'images/' + plate.slug + '.png';
+  for (const p of plates) p.link.removeAttribute('aria-current');
+  plate.link.setAttribute('aria-current', 'page');
+  byId('picker').value = plate.slug;
+  byId('folio').textContent = '灯塔港湾　/　' + plate.chapter + '　·　图版 ' + plate.slug.slice(0, 2);
+  byId('title').textContent = byId('modalName').textContent = plate.title;
+  byId('description').textContent = plate.caption;
+  byId('art').src = byId('detailArt').src = byId('original').href = image;
+  byId('art').alt = byId('detailArt').alt = plate.title + '设计稿。' + plate.caption;
+  byId('previous').disabled = current === 0;
+  byId('next').disabled = current === plates.length - 1;
+  document.title = plate.title + ' · 灯塔港湾图册';
+  setZoom(false);
+}
+function step(amount) {
+  const target = plates[current + amount];
+  if (target) location.hash = target.slug;
+}
+byId('previous').onclick = () => step(-1);
+byId('next').onclick = () => step(1);
+byId('picker').onchange = event => {location.hash = event.target.value;};
+byId('enlarge').onclick = () => {setZoom(false);byId('detail').showModal();};
+byId('done').onclick = () => byId('detail').close();
+byId('actual').onclick = () => setZoom(!byId('scroll').classList.contains('actual'));
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target.tagName === 'SELECT') return;
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault();
+    step(event.key === 'ArrowRight' ? 1 : -1);
+  }
+});
+window.addEventListener('hashchange', draw);
+draw();
+</script>
+</html>

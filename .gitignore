@@ -1,0 +1,34 @@
+.godot/
+.tools/
+.DS_Store
+*.tmp
+
+builds/
+
+# Private local data and generated release output
+backups/
+/<null>
+/发行工具/签发密钥/
+/发行工具/*-全物品图鉴与兑换码签发.html
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+!.env.example
+.godot/export_credentials.cfg
+*.p12
+*.pfx
+*.key
+*.pem
+.codex/
+.agents/
+.cloud-local/
+artifacts/
+# Historical screenshots are local; retain the current UI reference only.
+screenshots/*
+!screenshots/official01/
+!screenshots/official02/
+!screenshots/official021/
+# The unpacked design proposal is tracked; the duplicate ZIP is local.
+design/*.zip
