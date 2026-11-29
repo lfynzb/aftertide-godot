@@ -1,0 +1,445 @@
+<div id="aftertide-field-report">
+  <h2>__VERSION__ · 战区掉落与怪物数值</h2>
+  <div class="viz-row report-tabs" role="group" aria-label="数据视图">
+    <button class="btn btn-primary" type="button" data-page="rainbow" aria-pressed="true">彩色掉落</button>
+    <button class="btn" type="button" data-page="red" aria-pressed="false">红藏与材料</button>
+    <button class="btn" type="button" data-page="extra" aria-pressed="false">车辆、药品与夜间</button>
+    <button class="btn" type="button" data-page="contracts" aria-pressed="false">神铸站任务</button>
+    <button class="btn" type="button" data-page="monsters" aria-pressed="false">怪物数值</button>
+    <button class="btn" type="button" data-page="depth" aria-pressed="false">档位倍率</button>
+  </div>
+  <div class="viz-row report-filters" id="aftertide-report-filters">
+    <label class="form-label"><span>难度</span><select class="form-select" id="aftertide-report-tier"></select></label>
+    <label class="form-label"><span>地图</span><select class="form-select" id="aftertide-report-map"></select></label>
+    <label class="form-label" id="aftertide-report-phase-wrap"><span>时段</span>
+      <select class="form-select" id="aftertide-report-phase"><option value="day">白天</option><option value="night">黑夜</option></select>
+    </label>
+    <label class="form-label" id="aftertide-report-group-wrap" hidden><span>敌人类型</span>
+      <select class="form-select" id="aftertide-report-group">
+        <option value="boss">战区首领</option><option value="infected">感染类</option><option value="human">武装人员</option>
+      </select>
+    </label>
+  </div>
+  <div class="report-results" id="aftertide-report-results" aria-live="polite" aria-atomic="true">
+    __INITIAL_TABLE__
+  </div>
+</div>
+<style>
+  #aftertide-field-report { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(var(--font-size-base)*.75); }
+  #aftertide-field-report h2 { margin-block-end:calc(var(--font-size-base)*.25); }
+  #aftertide-field-report .report-tabs, #aftertide-field-report .report-filters { gap:calc(var(--font-size-base)*.55); justify-content:start; align-items:end; }
+  #aftertide-field-report .report-filters > label { display:grid; gap:calc(var(--font-size-base)*.25); min-width:0; }
+  #aftertide-field-report .report-filters > label[hidden], #aftertide-field-report [hidden] { display:none; }
+  #aftertide-field-report .report-results { display:grid; gap:calc(var(--font-size-base)*.65); min-width:0; }
+  #aftertide-field-report .table { width:100%; margin:0; }
+  #aftertide-field-report .table td[rainbow-level] { background-color:color-mix(in srgb, var(--viz-series-1) calc(var(--cell-strength)*1%), transparent); }
+  #aftertide-field-report .report-table-wrap { min-width:0; max-width:100%; overflow-x:auto; }
+  #aftertide-field-report .report-table-wrap td:not(:first-child) { white-space:nowrap; }
+  #aftertide-field-report table[aria-label="原生、秘室与一次性章节奖励"] td { white-space:normal; min-width:9rem; }
+  #aftertide-field-report details > summary { color:var(--foreground); padding-block:calc(var(--font-size-base)*.4); }
+  #aftertide-field-report details > .report-table-wrap { margin-top:calc(var(--font-size-base)*.35); }
+  #aftertide-field-report p { overflow-wrap:anywhere; }
+  @media (max-width:520px) {
+    #aftertide-field-report .report-filters { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  }
+</style>
+<script>
+(() => {
+  function unpack(encoded, size) {
+    const compressed = atob(encoded);
+    const bytes = new Uint8Array(size);
+    let input = 0;
+    let output = 0;
+    while (input < compressed.length) {
+      const token = compressed.charCodeAt(input++);
+      if (token < 128) {
+        for (let left = token + 1; left > 0; left--) bytes[output++] = compressed.charCodeAt(input++);
+        continue;
+      }
+      const distance = compressed.charCodeAt(input++) * 256 + compressed.charCodeAt(input++);
+      for (let left = token - 124; left > 0; left--) {
+        bytes[output] = bytes[output - distance];
+        output++;
+      }
+    }
+    if (output !== size) throw new Error("Incomplete Aftertide data");
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function start() {
+    const root = document.getElementById("aftertide-field-report");
+    if (!root || root.dataset.ready === "true") return;
+    const payload = unpack(__DATA__, __DATA_SIZE__);
+    const keys = ["hp", "shield", "armor", "damage", "speed"];
+    function catalogRecord(recordIndex) {
+      const value = payload.monsterStats[recordIndex];
+      return Object.fromEntries(keys.map((key, index) => [key, value[index]]));
+    }
+    function detailsForGroup(group) {
+      const [overview, types] = group;
+      return {
+        ...catalogRecord(overview),
+        types: Object.fromEntries(Object.entries(types).map(([id, index]) => [id, catalogRecord(index)]))
+      };
+    }
+    const data = {
+      rainbow: payload.rainbow,
+      red: payload.red,
+      monsters: {
+        titles: payload.titles,
+        depth: payload.depth,
+        rows: payload.monsters.map(([map, tier, depth, night, groups, bosses, forgeBosses]) => ({
+          map, tier, depth, night,
+          groups: Object.fromEntries(Object.entries(groups).map(([group, stats]) => [group, detailsForGroup(stats)])),
+          bosses: payload.bosses[bosses], forgeBosses: payload.forgeStats[forgeBosses]
+        }))
+      }
+    };
+    const ids = ["dam", "lab", "harbor", "hell", "heaven"];
+    const names = {
+      dam: "潮汐水坝", lab: "灰塔研究所", harbor: "赤港货运区",
+      hell: "地狱·炼狱禁区", heaven: "天堂·天穹圣域"
+    };
+    const difficulty = [
+      ["normal:0", "普通"], ["confidential:0", "机密"], ["black:0", "绝密"], ["despair:0", "绝望"],
+      ["no_return:0", "无人生还·基础"],
+      ...Array.from({length: 10}, (_, i) => ["no_return:" + (i + 1), "无人生还 " + (i + 1) + " 档"])
+    ];
+    const groupNames = {human: "武装人员", infected: "感染类", boss: "战区首领"};
+    const rainbowLabels = {
+      rainbow_noncar: "彩色藏品", rainbow_chip: "彩色芯片",
+      rainbow_ammo: "彩色子弹", rainbow_attachment: "彩色配件", element_core: "元素核心", rainbow_car:"彩车"
+    };
+    const sourceLabels = {
+      safe: "保险箱", secure: "保险箱", signature: "限定物资箱", boss: "首领",
+      ordinary: "常规容器", ammo: "子弹箱", weapons: "武器箱", weapon: "武器箱",
+      tech: "芯片容器", chip:"芯片容器", cabinet: "芯片容器", normal: "常规容器", enemy: "敌人",
+      medical:"医疗堆", night_enemy:"夜行种", final_boss:"两命最终首领（第二条命）", reborn_boss:"两命最终首领（第二条命）"
+    };
+    const controls = Object.fromEntries(["tier", "map", "phase", "group", "filters", "results", "phase-wrap", "group-wrap"].map(key =>
+      [key, root.querySelector("#aftertide-report-" + key)]));
+    const buttons = Array.from(root.querySelectorAll("button[data-page]"));
+    const defaults = {page: "rainbow", tier: "no_return:10", map: "all", phase: "day", group: "boss"};
+    let page = defaults.page;
+    const format = new Intl.NumberFormat("zh-HK", {maximumFractionDigits: 1});
+    const fmt = n => typeof n === "number" && Number.isFinite(n) ? format.format(n) : "—";
+    function percentage(value) {
+      if (typeof value !== "number" || !Number.isFinite(value)) return "—";
+      if (value === 0) return "0%";
+      if (value < 1 && value > .9999) return ">99.99%";
+      if (value > 0 && value < .000001) return "<0.0001%";
+      const digits = value < .001 ? 4 : value < .01 ? 3 : 2;
+      return (value * 100).toFixed(digits).replace(/\.?0+$/, "") + "%";
+    }
+    function range(value) {
+      if (typeof value === "number") return fmt(value);
+      if (!Array.isArray(value) || value.length < 2) return "—";
+      return fmt(value[0]) === fmt(value[1]) ? fmt(value[0]) : fmt(value[0]) + "–" + fmt(value[1]);
+    }
+    function options(element, values) {
+      element.replaceChildren(...values.map(([value, label]) => new Option(label, value)));
+    }
+    options(controls.tier, difficulty);
+    options(controls.map, [["all", "五图对比"], ...ids.map(id => [id, names[id]])]);
+
+    function node(tag, text, classes = "") {
+      const item = document.createElement(tag);
+      item.textContent = text;
+      if (classes) item.className = classes;
+      return item;
+    }
+    function note(text) {
+      controls.results.append(node("p", text, "text-muted text-small"));
+    }
+    function table(headers, rows, {target = controls.results, probability = false, label = ""} = {}) {
+      const wrap = node("div", "", "table-responsive report-table-wrap");
+      const result = node("table", "", "table table-sm");
+      if (label) result.setAttribute("aria-label", label);
+      const head = result.createTHead().insertRow();
+      headers.forEach((title, i) => {
+        const cell = node("th", title, i ? "text-end" : "");
+        cell.scope = "col";
+        head.append(cell);
+      });
+      const body = result.createTBody();
+      rows.forEach(row => {
+        const line = body.insertRow();
+        row.forEach((val, i) => {
+          const text = i && probability ? percentage(val) : val ?? "—";
+          const cell = node(i ? "td" : "th", text, i ? "text-end tabular-nums" : "");
+          if (!i) cell.scope = "row";
+          if (probability && i && typeof val === "number" && val > 0) {
+            cell.setAttribute("rainbow-level", "");
+            cell.style.setProperty("--cell-strength", (4 + Math.sqrt(Math.min(1, val)) * 20).toFixed(2));
+          }
+          line.append(cell);
+        });
+      });
+      wrap.append(result);
+      target.append(wrap);
+    }
+    function details(title) {
+      const box = node("details", "");
+      box.append(node("summary", title, "cursor-interaction"));
+      controls.results.append(box);
+      return box;
+    }
+    function rowLookup(rows, map, tier, depth, night = null) {
+      return rows.find(row => (row.map ?? row.map_id) === map && (row.tier ?? row.tier_id) === tier &&
+        Number(row.depth) === depth && (night === null || Boolean(row.night) === night));
+    }
+    const redMetrics = [
+      ["普通红藏", row => row?.common_red?.clear],
+      ["限定红藏", row => row?.limited_red?.clear],
+      ["红藏合计", row => row?.all_red_non_car?.clear_day],
+      ["角色材料", row => row?.attribute?.clear],
+      ["扩展核心", row => row?.safe_core?.clear]
+    ];
+    function showRainbow(maps, tier, depth) {
+      const labels = Object.entries(rainbowLabels);
+      const rows = data.rainbow.rows;
+      const rates = row => row?.clear;
+      const labelsFor = Object.fromEntries(labels);
+      note("白天 · 估算清图至少获得 1 件 · 计入固定容器和首领 · 彩藏与彩车分列");
+      table(["地图", ...labels.map(pair => pair[1])], maps.map(map => {
+        const row = rowLookup(rows, map, tier, depth);
+        return [names[map], ...labels.map(([metric]) => rates(row)?.[metric])];
+      }), {probability: true, label: "彩色物资清图概率"});
+      if (maps.length !== 1) return;
+      const map = maps[0];
+      const row = rowLookup(rows, map, tier, depth);
+      if (!row) return;
+      const sources = row.sources;
+      if (sources && Object.keys(sources).length) {
+        const target = details("查看单个掉落来源");
+        const sourceRows = [];
+        labels.forEach(([key, title]) => Object.entries(sources[key] ?? {}).forEach(([source, value]) => {
+          if (source in sourceLabels && typeof value === "number") sourceRows.push([title + " · " + sourceLabels[source], value]);
+        }));
+        if (sourceRows.length) table(["物资与来源", "单次概率"], sourceRows, {target, probability:true, label:"单个来源的彩色掉率"});
+      }
+      const curve = details("查看这张地图的全部难度");
+      table(["难度", ...labels.map(pair => pair[1])], difficulty.flatMap(([key, label]) => {
+        const [t, d] = key.split(":");
+        const entry = rowLookup(rows, map, t, Number(d));
+        return entry ? [[label, ...Object.keys(labelsFor).map(key => rates(entry)?.[key])]] : [];
+      }), {target:curve, probability:true, label:"彩色清图概率随难度变化"});
+    }
+    function showRed(maps, tier, depth) {
+      const rows = data.red.rows;
+      note("白天 · 估算清图至少获得 1 件 · 计入固定容器和首领 · 红藏与车辆分列");
+      table(["地图", ...redMetrics.map(pair => pair[0])], maps.map(map => {
+        const row = rowLookup(rows, map, tier, depth);
+        return [names[map], ...redMetrics.map(([, get]) => get(row))];
+      }), {probability:true, label:"红藏和材料清图概率"});
+      if (maps.length !== 1) return;
+      const map = maps[0];
+      const row = rowLookup(rows, map, tier, depth);
+      if (!row) return;
+      const target = details("查看单个掉落来源");
+      const sourceRows = [];
+      const buckets = {
+        common_red:"普通红藏", limited_red:"限定红藏",
+        attribute:"角色材料" + (row.attribute?.material ? " · " + row.attribute.material : ""),
+        safe_core:"保险箱扩展核心"
+      };
+      Object.entries(buckets).forEach(([key, label]) => Object.entries(row[key] ?? {}).forEach(([source, value]) => {
+        if (source in sourceLabels && typeof value === "number") sourceRows.push([label + " · " + sourceLabels[source], value]);
+      }));
+      if (sourceRows.length) table(["物资与来源", "单次概率"], sourceRows, {target, probability:true, label:"单个来源的红藏与材料掉率"});
+      const curve = details("查看这张地图的全部难度");
+      table(["难度", ...redMetrics.map(pair => pair[0])], difficulty.flatMap(([key, label]) => {
+        const [t, d] = key.split(":");
+        const entry = rowLookup(rows, map, t, Number(d));
+        return entry ? [[label, ...redMetrics.map(([, get]) => get(entry))]] : [];
+      }), {target:curve, probability:true, label:"红藏清图概率随难度变化"});
+    }
+    function showContracts(maps, tier, depth, phase) {
+      note("原生首领计入升档。秘室首领按档位使用同图原生首领的常规掉落池，分别在第 5、10 章首次结案后开放复战。章节奖励只发一次。");
+      if (tier === "no_return" && (depth === 2 || depth === 7)) {
+        note("限枪章从出发检查到撤离。装备栏、背包、弹挂或保险箱里出现其他型号的枪或近战武器，本次任务立即失败。");
+      }
+      const increase = (chance, perBoss, rooms) => 1 - (1 - chance) * (1 - perBoss) ** rooms;
+      table(["地图", "原生首领", "已开放秘室首领 · 可选", "章节首通"],
+        maps.flatMap(map => {
+          const info = payload.forge[map];
+          const row = rowLookup(data.rainbow.rows, map, tier, depth);
+          if (!info || !row) return [];
+          const task = tier === "no_return" && depth > 0 ? info.chapters[depth - 1] : null;
+          const core = row.sources.element_core?.boss ?? 0;
+          const base = row.clear.element_core ?? 0;
+          const expectation = row.expected_core ?? 0;
+          const lines = [0, 1, 2].map(n => percentage(increase(base, core, n)) + " / " + (expectation + n * core).toFixed(4) + " 枚");
+          const night = phase === "night" ? " · 夜间暗黑每名 " + percentage(row.night.dark_core_each_source.boss) : "";
+          return [[names[map], info.surface + " 名 · 核心 " + lines[0],
+            info.rooms.join("、") + " · 开 1 房 " + lines[1] + " · 开 2 房 " + lines[2] + night,
+            task ? task.title + (task.night ? " · 限黑夜" : "") + (task.gun ? " · 仅限" + task.gun : "") + " · " + task.reward.join("、") : "无首通任务"]];
+        }), {label:"原生、秘室与一次性章节奖励"});
+      note("表中核心数字依次为一趟至少一枚概率与每趟期望数量。基础清图包括地表容器和原生首领。白天只可从天穹章节首通结算领到暗黑核心。");
+      note("章节首通物资可在港务待领柜领取。黑市收购本区限定藏品，每件红藏换 2 批本区专弹，每件彩藏换 12 批。");
+    }
+    function showExtra(maps, tier, depth) {
+      const metrics = {gold_collectible:"常规金藏", car_gold:"金车", car_red:"红车", gold_medicine:"金药稀有池", red_medicine:"红药", rainbow_medicine:"彩色针剂"};
+      const entries = maps.map(map => [map, rowLookup(data.rainbow.rows,map,tier,depth), rowLookup(data.red.rows,map,tier,depth)]);
+      note("固定容器和首领 · 清图至少获得 1 件的估算概率");
+      table(["地图", ...Object.values(metrics), "夜间红藏"], entries.map(([map, plus, red]) =>
+        [names[map], ...Object.keys(metrics).map(key => plus?.clear?.[key]), red?.night_red?.any_clear_named_sources]
+      ), {probability:true, label:"车辆、稀有药和夜间红藏概率"});
+      if (maps.length !== 1) return;
+      const [, rates, red] = entries[0];
+      if (!rates || !red) return;
+      const target = details("查看单个来源 · 金藏、药品、夜间与变种战利品");
+      const sourceRows = [];
+      Object.entries({
+        gold_collectible:"常规金藏", gold_medicine:"金药稀有池", red_medicine:"红药", rainbow_medicine:"彩色针剂"
+      }).forEach(([kind, label]) => Object.entries(rates.sources?.[kind] ?? {}).forEach(([source, value]) => {
+        const sourceName = source === "ordinary_basic" ? "普通藏品箱" : sourceLabels[source];
+        if (sourceName) sourceRows.push([label+" · "+sourceName,value]);
+      }));
+      Object.entries({
+        bonus_treasure:"任意夜间藏品", red_treasure:"任意夜间红藏",
+        red_regional_night:"地图限定夜间红藏", dark_core_each_source:"暗黑核心"
+      }).forEach(([kind, label]) => Object.entries(rates.night?.[kind] ?? {}).forEach(([source, value]) => {
+        if (source in sourceLabels) sourceRows.push([label+" · "+sourceLabels[source],value]);
+      }));
+      if (rates.special) {
+        sourceRows.push(["合资格深层变种 · 专属红藏",rates.special.deep_enemy_red],
+          ["合资格深层变种 · 专属彩藏",rates.special.deep_enemy_rainbow]);
+      }
+      table(["物资与来源", "单次概率"], sourceRows, {target, probability:true, label:"夜间与变种单次概率"});
+      if (red.protection) {
+        const protection = red.protection;
+        const expanded = details("查看首领保护券");
+        const rules = [
+          ["普通战区首领", protection.ordinary_min, protection.ordinary_bonus_min, protection.ordinary_bonus_max],
+          ["地狱或天堂最终首领", protection.final_min, protection.final_bonus_min, protection.final_bonus_max]
+        ];
+        table(["首领", "常规数量", "追加触发后数量", "触发概率"], rules.filter((_, i) => i === 0 || maps[0] === "hell" || maps[0] === "heaven")
+          .map(([name, count, low, high]) => [name, fmt(count), low == null ? "—" : range([low, high]), percentage(protection.bonus_probability)]),
+          {target:expanded, label:"首领保护券数量与概率"});
+      }
+    }
+    function showMonsters(maps, tier, depth, phase, group) {
+      const rows = data.monsters.rows;
+      note(groupNames[group] + " · 初始形态 · 胸位护甲 · 伤害为未扣玩家护甲、护盾的代表性单次命中" +
+        (group === "human" ? " · 五个种子配装样本，霰弹按单发全中" : "") +
+        (group === "infected" ? " · 狼人的比例伤害见单怪明细" : ""));
+      const get = map => rowLookup(rows, map, tier, depth, phase === "night");
+      table(["地图", "血量", "护盾", "护甲点数", "单次伤害"], maps.map(map => {
+        const values = get(map)?.groups?.[group];
+        return [names[map], range(values?.hp), range(values?.shield), range(values?.armor), range(values?.damage)];
+      }), {label:"怪物在所选地图的数值范围"});
+      if (group === "boss") {
+        const dataRows = maps.flatMap(map => (get(map)?.forgeBosses ?? []).map(boss =>
+          [names[map], boss.name, "第 " + boss.chapter + " 章", boss.reference,
+            range(boss.hp), range(boss.shield), range(boss.armor), range(boss.damage)]));
+        if (dataRows.length) {
+          const target = details("展开铸室首领数值");
+          table(["地图", "铸室首领", "初次挑战", "地表参照", "血量", "护盾", "护甲点数", "单次招式伤害"],
+            dataRows, {target, label:"铸室首领逐个对比"});
+        }
+      }
+      if (maps.length !== 1) return;
+      const row = get(maps[0]);
+      if (group === "boss" && row?.bosses?.length) {
+        const target = details("展开各首领数值");
+        const bossRows = row.bosses.flatMap(boss => {
+          const first = [[boss.name ?? boss.id, range(boss.hp), range(boss.shield), range(boss.armor), range(boss.damage_range ?? boss.damage)]];
+          const second = boss.form2;
+          if (second) first.push([(boss.name ?? boss.id) + " · 第二条命", range(second.hp), range(second.shield), range(second.armor), range(second.damage_range ?? second.damage)]);
+          return first;
+        });
+        table(["首领", "血量", "护盾", "护甲点数", "单次伤害"], bossRows, {target, label:"地图首领逐个对比"});
+      }
+      if (group !== "boss" && row?.groups?.[group]?.types) {
+        const target = details("展开各类怪物数值");
+        const types = Object.entries(row.groups[group].types).sort((a,b) =>
+          (b[1].damage?.at(-1) ?? -1) - (a[1].damage?.at(-1) ?? -1));
+        table(["怪物", "血量", "护盾", "护甲点数", "单次伤害", "移速"], types.map(([id, record]) =>
+          [data.monsters.titles[id] ?? id, range(record.hp), range(record.shield), range(record.armor),
+            id === "depth_wolf" ? "玩家生命与护盾上限合计 ×30%" : range(record.damage), range(record.speed)]
+        ), {target, label:"该地图的怪物详情"});
+      }
+      const curve = details("查看这张地图的全部难度");
+      table(["难度", "血量", "护盾", "护甲点数", "单次伤害"], difficulty.flatMap(([key, label]) => {
+        const [t, d] = key.split(":");
+        const entry = rowLookup(rows, maps[0], t, Number(d), phase === "night");
+        const values = entry?.groups?.[group];
+        return values ? [[label, range(values.hp), range(values.shield), range(values.armor), range(values.damage)]] : [];
+      }), {target:curve, label:"怪物数值随难度变化"});
+    }
+    function showDepth() {
+      const precise = new Intl.NumberFormat("zh-HK", {maximumFractionDigits:3});
+      const pair = value => Array.isArray(value) ? "×" + precise.format(value[0]) + " / ×" + precise.format(value[1]) : "—";
+      note("相对同地图基础无人生还 · 血量 / 伤害档位倍率 · 单次伤害见怪物数值");
+      table(["档位", "武装人员", "感染类", "战区首领", "怪物额外免伤", "怪物穿甲", "首领施法速度"], data.monsters.depth.map(row =>
+        [row.rank ? String(row.rank) : "基础", pair(row.human), pair(row.infected), pair(row.boss), percentage(row.reduction),
+          typeof row.penetration === "number" ? fmt(row.penetration) + " 点" : "—", typeof row.tempo === "number" ? "×" + row.tempo.toFixed(3).replace(/0+$/, "").replace(/\.$/, "") : "—"]
+      ), {label:"无人生还档位倍率逐级对比"});
+      const target = details("查看档位增加的护甲");
+      table(["档位", "武装人员额外护甲", "感染类额外护甲", "首领额外护甲", "护甲结算剩余伤害系数"],
+        data.monsters.depth.map(row => [row.rank ? String(row.rank) : "基础",
+          ...row.bonus_armor.map(fmt), percentage(1-row.armor_factor)]), {target, label:"怪物档位护甲加成"});
+      const knockback = details("查看档位击退抗性");
+      table(["档位", "减少的击退距离"], data.monsters.depth.map(row => [
+        row.rank ? String(row.rank) : "基础", fmt(row.knockback_resistance) + " 单位"
+      ]), {target: knockback, label:"怪物档位固定击退抗性"});
+    }
+    function state() {
+      return {page, tier:controls.tier.value, map:controls.map.value, phase:controls.phase.value, group:controls.group.value};
+    }
+    function render() {
+      const selected = state();
+      const [tier, rawDepth] = selected.tier.split(":");
+      const depth = Number(rawDepth);
+      const maps = selected.map === "all" ? ids : [selected.map];
+      controls.filters.hidden = page === "depth";
+      controls["phase-wrap"].hidden = page !== "monsters" && page !== "contracts";
+      controls["group-wrap"].hidden = page !== "monsters";
+      buttons.forEach(button => {
+        const active = button.dataset.page === page;
+        button.setAttribute("aria-pressed", String(active));
+        button.classList.toggle("btn-primary", active);
+      });
+      controls.results.replaceChildren();
+      if (page === "rainbow") showRainbow(maps, tier, depth);
+      if (page === "red") showRed(maps, tier, depth);
+      if (page === "extra") showExtra(maps, tier, depth);
+      if (page === "contracts") showContracts(maps, tier, depth, selected.phase);
+      if (page === "monsters") showMonsters(maps, tier, depth, selected.phase, selected.group);
+      if (page === "depth") showDepth();
+      if (page !== "depth" && maps.some(map => ["hell", "heaven"].includes(map)) && ["normal", "confidential"].includes(tier)) {
+        note("破折号表示地图未开放所选难度。");
+      }
+    }
+    function apply(saved) {
+      const raw = saved && typeof saved === "object" ? saved.modelContent || saved : defaults;
+      page = buttons.some(button => button.dataset.page === raw.page) ? raw.page : defaults.page;
+      for (const key of ["tier", "map", "phase", "group"]) {
+        controls[key].value = Array.from(controls[key].options).some(option => option.value === raw[key]) ? raw[key] : defaults[key];
+      }
+      render();
+    }
+    function update() {
+      render();
+      try {
+        const host = window.openai;
+        if (host && typeof host.setWidgetState === "function") {
+          Promise.resolve(host.setWidgetState({modelContent:state(), privateContent:null})).catch(() => {});
+        }
+      } catch {}
+    }
+    for (const button of buttons) button.addEventListener("click", () => {page = button.dataset.page; update();});
+    for (const key of ["tier", "map", "phase", "group"]) controls[key].addEventListener("change", update);
+    window.addEventListener("openai:set_globals", event => {
+      const saved = event.detail?.globals?.widgetState;
+      if (saved) apply(saved);
+    });
+    let saved;
+    try { saved = window.openai?.widgetState; } catch {}
+    apply(saved);
+    root.dataset.ready = "true";
+  }
+  if (document.getElementById("aftertide-field-report")) start();
+  else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, {once:true});
+})();
+</script>

@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-17",
+  "validation_host": "macOS Apple Silicon; same Python workflow as cloud",
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "game_baseline": "4.2.2",
+  "checks": {
+    "test_inventory_sections421": 5743,
+    "test_inventory_reflow421": 716,
+    "test_equipment_slots422": 277,
+    "test_ammo_ui422": 47,
+    "test_inventory_workflow41": 48,
+    "test_migration42": 159,
+    "test_tutorial33": 37,
+    "test_save_io40": 93
+  },
+  "total_checks": 7120,
+  "native_macos_codesign_verify": "passed",
+  "zip_verification": {
+    "zip_crc": "passed",
+    "mac_architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "windows_architecture": "x86_64",
+    "game_pack_sha256": "8307b0eae1e48a0f8c6673a293e7d25b98eaa0ca9f674a3da356e92243486ec9",
+    "same_game_pack": true,
+    "mac_signature_structure": "present; cryptographic codesign verification requires macOS",
+    "mac_notarized": false,
+    "native_playtest": false,
+    "artifacts": [
+      {
+        "file": "归途雾岸-4.2.2-macOS.zip",
+        "bytes": 103910685,
+        "sha256": "19c7c431a66178751615ef4e2158f1039ad58af40f2274c5bb54534ef1b14c55"
+      },
+      {
+        "file": "归途雾岸-4.2.2-Windows.zip",
+        "bytes": 74833204,
+        "sha256": "86a968eb3e31efd6df9059e9efa0523ba465f64e1e8bc6e21aaf9199dc34b88d"
+      }
+    ]
+  },
+  "working_copy_unchanged": true,
+  "cloud_independence_verified": false,
+  "gameplay_native_tested": false,
+  "linux_setup_executed": false
+}

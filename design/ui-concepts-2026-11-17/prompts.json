@@ -1,0 +1,76 @@
+{
+  "tool": "built-in image_gen",
+  "intent": "five alternative UI concept boards; not implemented",
+  "reference_roles": [
+    "existing coastal key art: visual identity",
+    "4.2.2 inventory: functional constraints"
+  ],
+  "common": "Use case: ui-mockup.\nCreate an original premium HIGH FIDELITY PC GAME UI ART-DIRECTION BOARD for the existing Chinese top-down pixel-art survival extraction game “归途：雾岸” / HOMEWARD. Deliver one very high resolution LANDSCAPE 16:9 board, ideally 3840x2160. This is a DESIGN CONCEPT, not a photograph of a monitor, not a webpage, not a Steam store capsule.\nReference images: image 1 is the game's existing coastal lighthouse/dam base key art: preserve its grounded foggy coastal survival identity, detailed HD pixel painting and warmth/coolness contrast. Image 2 is FUNCTIONAL REFERENCE ONLY: preserve its two weapons, equipment types, big separate backpack/rig grid, chip slots, independent physical attachment slots, but redesign the graphic treatment completely. Do not copy its empty UI or tiny labels.\n\nCOMPOSITION: a beautifully art-directed 2x2 comparison sheet with four large flat, straight-on, nearly 16:9 desktop screen mockups and thin clean gutters. Small tasteful top heading with concept number/name and 5 compact palette swatches, plus understated “UI CONCEPT / 归途：雾岸”. Every screen uses the SAME visual system. Screens fill the sheet, minimal presentation-board waste.\nTop left screen 01 “大厅”: atmospheric coastal refuge illustration; persistent short navigation “部署 / 配装 / 仓库 / 工坊 / 图鉴 / 收藏”, money balance top right, one visually clear main “部署行动” button. The artwork gets room to breathe, navigation easy to find, no unrelated daily task banners.\nTop right screen 02 “携行配装”: functional desktop inventory. LEFT compact two actual weapon cards “SCAR-H” and “AWM”, five chip sockets under each, helmet/chest/legs/backpack/rig slots. CENTER dominant sizeable tactile inventory squares, backpack 12x10 beside rig 6x5, not a tiny postage stamp; some plausibly sized occupied 2x4 rifles, 1x2 ammo, 2x2 medicines, 1x1/2x3 treasures, mostly useful empty space. RIGHT compact weapon illustration, “芯片” five slots and distinct “配件” nine named sockets in 3x3, plus small ammo purchase section “.338 / 红 / 60 发 / 购买”. Clear item rarity edges, never every item gold. Subtle quantity labels. No scrollbars on backpack.\nBottom left screen 03 “行动部署”: five differentiated map thumbnail cards for “潮汐水坝 / 灰塔研究所 / 赤港货运区 / 地狱 / 天堂”, emphasize selected dam with map illustration and clear three difficulty choices “普通 / 机密 / 绝密”; one primary “确认配装” CTA. Hint of the progression map → character → difficulty → loadout. Structured clear zones, no giant paragraphs.\nBottom right screen 04 “战场 HUD”: actual TOP-DOWN or shallow near-top-down playable HD PIXEL ART scene, survivor small in a daylight industrial coastal street with shipping containers and a few approaching zombies. Ground-plane overhead camera, NOT first person, NOT shoulder camera. UI restrained around edges: health “300/300” and shield bottom left, two weapon icons and ammo “30 / 180” bottom right, small minimap top right, compact extraction timer “12:48”. Tiny desktop key prompts Tab, R, Space; center unobstructed.\n\nDesign constraints: sophisticated readable short Chinese UI labels; avoid paragraphs/microtext; high text contrast; pixel-art item sprites with refined crisp contemporary typography and well-composed UI surfaces. Seven rarity states white green blue purple gold red spectral exist but used sparingly for items, NOT for general interface. No touch joystick, no giant mobile controls, no unrelated currencies, no esports branding, no real company/game logos, no watermark. Original design, consistent grounded survival extraction premise. Carefully align all elements and keep comfortable gutters; cinematic polish with practical information architecture.",
+  "styles": [
+    {
+      "id": "01",
+      "name": "灯塔港湾",
+      "slug": "lighthouse",
+      "colors": [
+        "#0B1723",
+        "#183241",
+        "#DCE6E6",
+        "#E5AE59",
+        "#76B7B9"
+      ],
+      "direction": "FOG HARBOR / LIGHTHOUSE TACTICAL. Refined maritime tactical UI, navy and desaturated petrol, warm amber primary action, ivory type. Fine cartographic contour lines and restrained coordinate marks, thin warm-metal corners, matte dark enamel panels, purposeful rectangular buttons with one clipped corner. Atmospheric blue coastal key art with amber lantern. Highest continuity with existing game, mature polished PC survival aesthetic. Board heading exact: “01 灯塔港湾”. Avoid generic flat SaaS boxes; tactile premium screen frames but low ornament."
+    },
+    {
+      "id": "02",
+      "name": "白昼民防",
+      "slug": "civil_defense",
+      "colors": [
+        "#E9E8E0",
+        "#FAF9F2",
+        "#24332F",
+        "#53745A",
+        "#C14A39"
+      ],
+      "direction": "DAYLIGHT CIVIL DEFENSE. Visibly LIGHT THEME design, warm off-white modular ceramic/enamel civil-protection panels, deep charcoal-green text, disciplined sage green actions and small vermilion warning marks. Modern Swiss information hierarchy, bold section numerals, clean tabbed command surfaces, light grid separators and ample legibility. High-contrast equipment silhouettes on pale gray-green inventory cells. Lobby art visible as a large window inset within a light field; daylight coastal calm. No old paper stains, no parchment, no space-age holograms. Board heading exact: “02 白昼民防”. A sharply distinct, welcoming but serious survival UI."
+    },
+    {
+      "id": "03",
+      "name": "赤锈隔离",
+      "slug": "rust_quarantine",
+      "colors": [
+        "#191C1D",
+        "#343938",
+        "#C56538",
+        "#D5B769",
+        "#E5DFCF"
+      ],
+      "direction": "RUST QUARANTINE / INDUSTRIAL FIELD STATION. Hard-edged utilitarian industrial interface, charcoal cast-metal frames, oxidized copper-orange tabs, warm bone typography, small safety-yellow markings only at danger/CTA. Laser-etched identifiers, inset plate panels, bolt details in margins, restrained distressed edge treatment, broad stout solid primary buttons. NOT full-screen grunge; keep all reading surfaces clean and crisp. Lobby becomes believable harbor workshop operations console using same coastal world, pixel oil drums/steel shutters and lamp. Inventory looks like fitted equipment trays, map choice like industrial dispatch labels. Board heading exact: “03 赤锈隔离”. Distinct orange/charcoal weight and rugged tactical silhouette."
+    },
+    {
+      "id": "04",
+      "name": "极夜观测",
+      "slug": "polar_observatory",
+      "colors": [
+        "#101424",
+        "#232B45",
+        "#E8F3FC",
+        "#71D5DB",
+        "#9D91C7"
+      ],
+      "direction": "POLAR OBSERVATORY / QUIET SCIENCE FICTION. Deep midnight-indigo and cool silver, precise cyan focus indicators, restrained muted lavender secondary accent; laboratory optical-instrument sophistication. Thin segmented brackets, edge-lit frosted dark panels, carefully spaced technical typography, small spectrograph/status strips only. Premium restrained translucent material; no rainbow neon, no busy cyberpunk, no high-bloom unreadable type. Pixel artwork stays grounded coastal refuge and science-fiction research sector, NOT photoreal 3D operators. Night-themed UI surfaces but bottom-right actual gameplay remains clear daylight. Distinct instrument-like modular socket shapes and sparse constellation/map connections. Board heading exact: “04 极夜观测”."
+    },
+    {
+      "id": "05",
+      "name": "归乡手册",
+      "slug": "homeward_fieldbook",
+      "colors": [
+        "#1D352E",
+        "#344C3D",
+        "#D7C8A3",
+        "#F3EAD5",
+        "#B38A50"
+      ],
+      "direction": "HOMEWARD FIELD MANUAL. Warm narrative survival design, deep bottle-green waxed canvas and dark field-desk surfaces, cream linen inset labels, antique brass small fittings and muted mustard selection. A carefully organized expedition fieldbook translated into PC UI: cloth-bound tabbed panels, understated pencil/cartographic lines, paper route cards, small stamped category marks. Large restrained literary Chinese title, modern highly readable sans body. Focus on shelter, journey and returning home; rugged adult, NOT cute farming, NOT medieval fantasy, NOT messy scrapbook. Inventory cells remain clearly geometric, objects detailed pixel sprites; map cards feel like expedition records. Lobby warm shelter window looks across coastal dam/lighthouse. Board heading exact: “05 归乡手册”."
+    }
+  ]
+}

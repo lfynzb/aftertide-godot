@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>余潮信标 · 神铸站任务合集</title>
+<style>
+:root{--bg:#0b171a;--surface:#112226;--deep:#0d1c1f;--edge:#2c4447;--ink:#f1eadb;--muted:#a9bcba;--accent:#efbb7b;--accent-ink:#152128;--tint:#242e2b;--peach:#f4ca9c;--focus:#b4deec;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 72% -20%,#274747 0%,transparent 61%),var(--bg);min-height:100vh}button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}button[hidden],[hidden]{display:none!important}.shell{max-width:1320px;margin:auto;padding:38px 37px 46px}.page-header{border-bottom:1px solid var(--edge);display:flex;align-items:flex-end;justify-content:space-between;gap:22px;padding-bottom:24px}.brand{color:var(--accent);font-size:.84rem;letter-spacing:.16em;margin:0 0 8px}h1,h2,h3,p{margin:0}h1{font:600 clamp(1.75rem,3.8vw,2.7rem)/1.18 "Songti SC","Noto Serif CJK SC",Georgia,serif;letter-spacing:.03em}.page-header p:last-child{margin-top:11px;color:var(--muted);line-height:1.55}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.action{padding:8px 13px;border:1px solid #476266;border-radius:6px;background:#1b3033;white-space:nowrap}.action:hover{background:#29444a}.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:650}.primary:hover{background:#ffd195}.status{min-height:1.3em;margin:8px 0;color:var(--muted);font-size:.84rem;text-align:right}.status[data-error=true]{color:#ffd3c1}
+.layout{display:grid;grid-template-columns:minmax(241px,285px) minmax(0,1fr);gap:25px;align-items:start}.sidebar{min-width:0;background:var(--deep);border:1px solid var(--edge);border-radius:12px;padding:15px}.nav-label{font-size:.81rem;font-weight:650;color:var(--muted);margin:0 0 8px}.region-nav{display:grid;gap:4px}.region-button,.chapter-button{width:100%;border:1px solid transparent;background:transparent;text-align:left;min-width:0;border-radius:6px}.region-button{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px}.region-button small{color:var(--muted);font-size:.72rem}.region-button:hover,.chapter-button:hover{background:#21383a}.region-button[aria-pressed=true],.chapter-button[aria-current=true]{border-color:#8f795a;background:#302e25;color:var(--accent);box-shadow:inset 3px 0 var(--accent)}.region-button[aria-pressed=true] small{color:var(--peach)}.chapter-nav{margin-top:15px;padding-top:14px;border-top:1px solid var(--edge);display:grid;gap:2px}.chapter-button{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;align-items:center;gap:6px;padding:7px 8px;line-height:1.35}.chapter-number{font-family:ui-monospace,monospace;color:var(--muted);font-size:.83rem}.chapter-button[aria-current=true] .chapter-number{color:var(--accent)}.type{font-size:.7rem;border-radius:4px;border:1px solid #3d585d;padding:2px 5px;color:#a9d8d8;white-space:nowrap}.type[data-kind=gun]{color:#e3cc9c}.type[data-kind=defense]{color:#bbdcae}.type[data-kind=boss]{color:#f2bca7}.chapter-title{font-size:.9rem;overflow-wrap:anywhere}
+.content{min-width:0}.region-summary{margin:0 0 14px;border-left:3px solid #719997;padding:3px 0 4px 13px}.region-summary h2{font-size:1.02rem;margin-bottom:4px}.region-summary p{color:var(--muted);font-size:.9rem;line-height:1.5}.sheet{border:1px solid #3d5657;background:var(--surface);border-radius:12px;overflow:hidden}.sheet-header{background:linear-gradient(106deg,#263734,#162a2e 72%);padding:20px 23px 17px;border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:10px}.meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.81rem;margin-bottom:7px}.sheet-header h2{font:600 1.85rem/1.25 "Songti SC","Noto Serif CJK SC",Georgia,serif;overflow-wrap:anywhere}.sheet-body{padding:19px 23px 23px}.brief{line-height:1.75;color:#e9e5d8;font-size:1.02rem}.section-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin-top:22px}.section{border-top:1px solid var(--edge);padding-top:12px;margin-top:20px}.section-grid .section{margin-top:0}.section h3,.evidence h3{font-size:.91rem;color:var(--accent);font-weight:650;margin-bottom:7px}.section ul,.section ol{margin:0;padding-left:1.15rem;line-height:1.65;font-size:.9rem}.section li+li{margin-top:4px}.section li::marker{color:#8fb8b6}.reward-list{display:flex;flex-wrap:wrap;gap:6px;padding:0!important;list-style:none}.reward-list li{border:1px solid #526262;border-radius:5px;background:#203335;padding:4px 8px;margin:0!important}.evidence{margin-top:21px;border:1px solid #5b665a;border-radius:8px;background:#192b2b;padding:0 13px}.evidence summary{cursor:pointer;padding:11px 0;color:var(--peach);font-size:.87rem;font-weight:650}.clue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.clue{padding:12px;background:#263532;border:1px solid #4b5e54;border-radius:6px;font-size:.86rem;line-height:1.55;overflow-wrap:anywhere;white-space:pre-line}.clue strong{display:block;color:var(--peach);margin-bottom:6px}.answer{font-variant-numeric:tabular-nums;font-weight:650;color:var(--peach);padding:9px 0 12px;margin:0}.chapter-paging{display:flex;justify-content:space-between;gap:8px;margin-top:13px}.chapter-paging button:disabled{opacity:.42;cursor:default}.note{margin-top:14px;font-size:.86rem;color:var(--muted);line-height:1.55}
+.field{display:grid;gap:6px;margin-bottom:13px;color:#c7d4d0;font-size:.89rem}.field input,.field textarea,.field select{color:var(--ink);width:100%;background:#102025;padding:9px 10px;border:1px solid #49656a;border-radius:5px;line-height:1.5}.field textarea{resize:vertical;min-height:67px}.edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.clue-editor{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;align-items:start;margin-top:9px}.clue-editor .action{margin-top:24px}.edit-evidence{padding-top:13px;margin-top:4px;border-top:1px solid var(--edge)}.edit-evidence h3{font-size:.93rem}.edit-evidence .note{margin:0 0 9px}.edit-evidence .actions{margin:0 0 15px}
+@media(max-width:860px){.shell{padding:23px 17px 28px}.layout{grid-template-columns:211px minmax(0,1fr);gap:12px}.sidebar{padding:10px}.sheet-header,.sheet-body{padding-left:14px;padding-right:14px}.clue-grid{grid-template-columns:1fr}}
+@media(max-width:645px){.page-header{align-items:flex-start;flex-direction:column;gap:14px;padding-bottom:11px}.layout{display:block}.sidebar{margin-bottom:12px}.region-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.region-button{font-size:.86rem;padding:7px 8px}.region-button small{display:none}.chapter-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.chapter-button{display:block;text-align:center;padding:6px 1px}.chapter-title{display:block;font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chapter-button .type{display:none}.region-summary{margin-bottom:10px}.section-grid,.edit-grid{grid-template-columns:1fr;gap:12px}.edit-grid{gap:0}.sheet-header h2{font-size:1.38rem}.clue-editor{grid-template-columns:1fr auto}.clue-editor .field:nth-child(2){grid-area:2/1/3/3}.clue-editor .action{grid-area:1/2}.status{text-align:left}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="page-header">
+    <div><p class="brand">余潮信标 · 五座神铸站</p><h1>任务重制稿</h1><p>五个战区，共五十章。首通装备直接领取，地区专弹可在商店的黑市补充。</p></div>
+    <div class="actions"><button class="action" id="import-button" type="button">导入 JSON</button><button class="action primary" id="export-button" type="button">导出 JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden></div>
+  </header>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="nav-label" id="regions-label">战区档案</p><nav class="region-nav" id="regions" aria-labelledby="regions-label"></nav>
+      <nav class="chapter-nav" id="chapters" aria-label="任务章节"></nav>
+    </aside>
+    <div class="content">
+      <div class="region-summary" id="region-summary"></div>
+      <article class="sheet" aria-labelledby="chapter-heading">
+        <div class="sheet-header"><div><div class="meta" id="chapter-meta"></div><h2 id="chapter-heading"></h2></div><button class="action" id="edit-button" type="button" aria-controls="editor" aria-expanded="false">编辑本章</button></div>
+        <div class="sheet-body" id="preview"></div>
+        <form class="sheet-body" id="editor" hidden></form>
+      </article>
+      <div class="chapter-paging"><button class="action" id="prev" type="button">← 上一章</button><button class="action" id="next" type="button">下一章 →</button></div>
+      <p class="note">任务案卷用于审阅。编辑时会尝试保存在当前浏览器，导出 JSON 可备份、转交或稍后导入。</p>
+    </div>
+  </div>
+  <noscript>请在支持 JavaScript 的浏览器中打开，以查看并编辑五十章任务。</noscript>
+</main>
+<script id="initial-data" type="application/json">{"schema_version":1,"rules_revision":2,"title":"《余潮信标》五座神铸站 · 任务重制审阅稿","regions":[{"id":"dam","name":"潮汐水坝","station":"波塞冬","element":"冰霜","story":"一号泵房只有三台登记泵，夜班却给第四路送过电。沿着水线查下去，值班员曾试着把正确的返航口令送回港内。","signal":"坝务值班录音｜返航口令从西闸送出，发送端校验通过。","missions":[{"chapter":1,"kind":"puzzle","title":"第四路电","location":"一号泵房 · 配电间与检修走廊","briefing":"夜班报告有泵仍在转。配电柜的解锁码跟着泵号，先查哪台泵仍通电，再到柜前查它的码。","objectives":["找出仍在运转的泵，将对应的三位检修码输进配电柜。","目标达成后成功撤离。"],"constraints":["在本图无人生还 1 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"北侧入口 · 配电公示栏","text":"纸条一：夜班已断开 2 号泵的就地开关，即使上游线缆有电，泵也不会转。编号未登记的测试泵未受停机令限制。"},{"location":"中段平台 · 电流巡检栏","text":"纸条二：■ 代表上游支路有电，○ 代表无电。1 号 ○，2 号 ■，3 号 ○，4 号 ■。"},{"location":"南侧配电柜 · 解码表吊牌","text":"纸条三：1号→185，2号→603，3号→914，4号→427。柜门只收三位检修码。"}],"solution":["巡检栏显示只有 2 号和 4 号的上游支路有电。","停机纸条排除 2 号，所以仍在运转的是 4 号。","在柜门解码表查 4 号对应的 427，输入后提交。"],"answer":"427","rewards":["冰霜核心 ×2","强化保护卡 ×10","12 号彩弹 ×72 发"]},{"chapter":2,"kind":"gun","title":"滤栅后的背阀","location":"潮汐调度控制中心","briefing":"破浪者从进水口靠近。横扫能撞开木掩体，固定滤栅可以挡浪。","objectives":["躲在固定滤栅后读出推浪方向，并在浪过之后绕到旗标指示的背阀侧。","用R870击败潮闸破浪者。","目标达成后成功撤离。"],"constraints":["在本图无人生还 2 档完成。","R870须造成该目标至少 80% 的玩家归属伤害并完成最后一击，计入该枪引发的延迟伤害。","出击时装备R870。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。","滤栅只是战术选项，击中背阀可缩短战斗，无额外必做命中数。"],"clues":[],"solution":[],"answer":"","rewards":["冰霜核心 ×3","强化保护卡 ×20","12 号彩弹 ×144 发"]},{"chapter":3,"kind":"puzzle","title":"退水露出的刻线","location":"东岸溢洪检修站 · 水尺栈道","briefing":"快速退水时，抄表员每露出一条刻线就记一次。复原那一行记录可打开检修档案。","objectives":["按三条刻线露出水面的先后顺序，输入它们的完整读数。","目标达成后成功撤离。"],"constraints":["在本图无人生还 3 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"观测棚 · 退水作业纸","text":"水面从三条刻线以上降到最低线以下。先露出的刻线先输入。"},{"location":"水尺平台 · 高度记号纸","text":"□ 在 90 厘米，△ 在 60 厘米，○ 在 30 厘米；形状用于识别刻线。"},{"location":"道口检修台 · 刻线尾号表","text":"△ 对应 2，○ 对应 5，□ 对应 7。尾号依次写成三位数。"}],"solution":["水面下降时最高处的刻线最先露出。","按高度由高至低得到 □、△、○。","照图样查尾号 7、2、5，输入 725。"],"answer":"725","rewards":["冰霜核心 ×5"]},{"chapter":4,"kind":"defense","title":"守住干舱","location":"二号泵房 · 双闸泵厅","briefing":"值班员把应急广播接到这间泵厅，泵停得太多就会淹没录音电路。","objectives":["启动泵厅防守并守完三轮倒灌。","每轮预警后可关闭左、右闸之一，改变该轮进敌方向。","第三轮结束时至少两台泵仍可运行。","目标达成后成功撤离。"],"constraints":["在本图无人生还 4 档完成。","三台泵有独立耐久，坏泵不可恢复；少于两台可运行即本次挑战失败。"],"clues":[],"solution":[],"answer":"","rewards":["冰霜核心 ×7","波塞冬·腿甲 +80 ×1"]},{"chapter":5,"kind":"boss","title":"波塞冬「闸卫」","location":"一号泵房货梯 → 坝腹外室","briefing":"调度长把录音封进坝腹。货梯可到外室，除了封条，门口还有按节奏震动的压力管。","objectives":["启用一号泵房货梯 → 坝腹外室的临时入口并进入秘室。","击败闸卫。管道震动的一侧将先横扫，在检修柱后躲过水浪，等它回收重臂时反击。","目标达成后成功撤离。"],"constraints":["在本图无人生还 5 档完成。","首通撤离后，同一入口在本旅程永久开放。","地表首领与秘室首领独立计数，返程由原入口回到地表。","击败闸卫即可，本章无地表全清要求。"],"clues":[],"solution":[],"answer":"","rewards":["冰霜核心 ×8","强化保护卡 ×50","潮芯弹 ×180 发（专枪可选强化弹）","波塞冬·潮叉 +80 ×1","外室首领房永久开放"]},{"chapter":6,"kind":"puzzle","title":"逆装钟圈","location":"东坝值守室 · 值守走廊","briefing":"墙钟检修时装成逆向。记录员留下了冻结读数和误差纸，但没有把最终定时码写出来。","objectives":["用正向时刻推回冻结前的正确班码，输入值守柜。","目标达成后成功撤离。"],"constraints":["在本图无人生还 6 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"窗边架 · 故障读数表","text":"冻结时旧钟圈指着 2:40。"},{"location":"维修桌 · 反装换算纸","text":"这只钟的分钟刻度没有反装。只把旧小时数用 12 减一次，得到正向小时数。"},{"location":"班次柜 · 校时贴","text":"换成正向后，这只钟仍快 5 分钟。班码用四位 24 小时时间，不加冒号。"}],"solution":["12−2=10，先还原为 10:40。","钟快 5 分钟，实际时刻为 10:35。","去掉冒号，输入 1035。"],"answer":"1035","rewards":["冰霜核心 ×10","波塞冬·面盔 +80 ×1","角色觉醒石 ×1"]},{"chapter":7,"kind":"gun","title":"一发一阀","location":"一号泵房货梯 → 坝腹外室","briefing":"常驻闸卫更换了护阀。趁回收重臂的窗口打中阀芯，才有稳定射击角度。","objectives":["在两个不同的外露窗口分别用莫辛击中一次泄压阀。","用莫辛步枪击败闸卫。","目标达成后成功撤离。"],"constraints":["在本图无人生还 7 档完成。","莫辛步枪须造成该目标至少 80% 的玩家归属伤害并完成最后一击，计入该枪引发的延迟伤害。","出击时装备莫辛步枪。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。","击败闸卫前须达成 2/2 次窗口命中，同一窗口只记一次。"],"clues":[],"solution":[],"answer":"","rewards":["冰霜核心 ×12","强化保护卡 ×80","潮芯弹 ×300 发（专枪可选强化弹）","波塞冬·碎潮 +80 ×1"]},{"chapter":8,"kind":"defense","title":"三次涨潮","location":"坝底环形检修台","briefing":"水位无法靠阀门完全压住。每轮响铃后下层都会少一段可以站的位置。","objectives":["对抗三波深层变种，按顺序从低台转移到中台、高台。","在最后一波清完标记敌人并从高台启动返程。","目标达成后成功撤离。"],"constraints":["在本图无人生还 8 档完成。","登高梯始终保留；涨水前有短促警铃和沿水线推进的白沫，已淹平台不可继续停留。"],"clues":[],"solution":[],"answer":"","rewards":["冰霜核心 ×15","强化保护卡 ×120","12 号彩弹 ×360 发","潮芯弹 ×300 发（专枪可选强化弹）"]},{"chapter":9,"kind":"puzzle","title":"第四人的签字","location":"东闸监测室 · 档案廊","briefing":"交接单的签名盖坏了，复写孔却留下了跨页对齐的位置。调出当班的另一个接收端编号。","objectives":["找出同时满足两张单据条件的签字人，输入其四位门码。","目标达成后成功撤离。"],"constraints":["在本图无人生还 9 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"走廊签到台 · 夜班打孔底纸","text":"有签字孔的人：严、方、纪。名单上无孔的人当班未签。"},{"location":"库门旁 · 复印件","text":"夜班未撤销的签字：周、纪。严和方两条记录盖了作废章。"},{"location":"档案内室 · 门码表","text":"周 7310，严 3391，方 9073，纪 5632。四位完整输入。"}],"solution":["从底纸抓到严、方、纪三个有签名的候选。","对照未撤销名单后，只剩纪。","查纪的门码 5632。"],"answer":"5632","rewards":["冰霜核心 ×23","强化保护卡 ×150","12 号彩弹 ×432 发","潮芯弹 ×360 发（专枪可选强化弹）"]},{"chapter":10,"kind":"boss","title":"波塞冬「沉钟王」","location":"东闸监测室货梯 → 沉钟室","briefing":"回送口令被人改道前，值班员把确认录音放进沉钟室。钟索还在随着潮水转向。","objectives":["清完本图的全部地表首领。","启用东闸监测室货梯 → 沉钟室的临时入口并进入秘室。","观察钟索朝向，提前换到有抬高扶手的平台，在潮水换向时击破护面并击败沉钟王。","目标达成后成功撤离。"],"constraints":["在本图无人生还 10 档完成。","首通撤离后，同一入口在本旅程永久开放。","地表首领与秘室首领独立计数，返程由原入口回到地表。","内室首领加入整趟时限；若把地表和内室首领分到两次行动，本章不算完成。"],"clues":[],"solution":[],"answer":"","rewards":["冰霜核心 ×40","强化保护卡 ×200","12 号彩弹 ×576 发","潮芯弹 ×480 发（专枪可选强化弹）","波塞冬·胸甲 +80 ×1","内室首领房永久开放","角色觉醒石 ×2","深舱锁芯 ×1"]}]},{"id":"lab","name":"灰塔研究所","station":"赫尔墨斯","element":"飓风","story":"最后一位病人的呼吸记录被记成设备噪声。对照病历、风机和供氧记录，可查谁把返航信号归错了类。","signal":"病区录音｜返航船的呼号已解码，接收终端把它标成医疗设备。","missions":[{"chapter":1,"kind":"puzzle","title":"东病房的错床号","location":"实验体复苏病房 · 东病房","briefing":"交班纸上的床号被贴错了。找真实床位，从床边端口取回那一分钟的呼吸记录。","objectives":["在护士站输入正确的两位床号。","目标达成后成功撤离。"],"constraints":["在本图无人生还 1 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"分诊门 · 分诊单","text":"要查的腕带尾号是 18，患者昨夜留在东病房。"},{"location":"床脚旁 · 值守员抄录","text":"12 床腕带尾号 18，16 床尾号 18，21 床尾号 81。抄录含调床前的全部候选。"},{"location":"护士站 · 调床通告","text":"昨晚留在东病房的是 16 床和 21 床；12 床已转西病房。护士站只收床号。"}],"solution":["以腕带尾号 18 排除 21，留下 12 和 16。","12 床已转西病房，排除。","唯一匹配的是 16 床。"],"answer":"16","rewards":["飓风核心 ×2","强化保护卡 ×10",".45彩弹 ×120 发"]},{"chapter":2,"kind":"gun","title":"短窗射击","location":"高危隔离病区","briefing":"零号播疫体会把雾往喷射口推，墙边风门每次开启只能清理一条直射通道。","objectives":["操作风门清出一条短时无毒雾的射道，在清场窗口完成近距输出。","用MP5击败零号播疫体。","目标达成后成功撤离。"],"constraints":["在本图无人生还 2 档完成。","MP5须造成该目标至少 80% 的玩家归属伤害并完成最后一击，计入该枪引发的延迟伤害。","出击时装备MP5。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。","风门可以重复操作，射击窗口为战术提示。"],"clues":[],"solution":[],"answer":"","rewards":["飓风核心 ×3","强化保护卡 ×20",".45彩弹 ×240 发"]},{"chapter":3,"kind":"puzzle","title":"冷柜签收","location":"东区低温储存中心 · 三段冷库","briefing":"真正的病历有三份冷藏样本。别开错柜，设备会按污染事故报警。","objectives":["找出同一患者的三份样本，输入它们的柜签尾号。","目标达成后成功撤离。"],"constraints":["在本图无人生还 3 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"缓冲间 · 取样便笺","text":"待查患者 S17，本次有三份标本。"},{"location":"冷库中廊 · 柜签登记纸","text":"S17：−20℃→5，+4℃→1，−80℃→8；S71：−20℃→2，−80℃→9。"},{"location":"中控出口 · 签收流程牌","text":"以实际保存温度从低到高排，再依次读柜签尾号。负号是温度的一部分。"}],"solution":["只留下 S17 的 3 行。","−80℃、−20℃、+4℃从低到高。","三行尾号是 8、5、1，输入 851。"],"answer":"851","rewards":["飓风核心 ×5"]},{"chapter":4,"kind":"defense","title":"维持负压","location":"数据与冷却机房 · 双病室控制间","briefing":"正压会让样本舱的毒雾倒灌。机房有两个机械表，各管一间病房。","objectives":["守过三波感染者，调节两室独立阀门。","每波结束时两室的机械表都在带齿缺口标出的合规区。","目标达成后成功撤离。"],"constraints":["在本图无人生还 4 档完成。","任一机械表连续在越界区超过 12 秒，本局挑战失败；同时用指针缺口和刻度提示。"],"clues":[],"solution":[],"answer":"","rewards":["飓风核心 ×7","赫尔墨斯·腿甲 +80 ×1"]},{"chapter":5,"kind":"boss","title":"赫尔墨斯「双蛇」","location":"样本库升降台 → 负压病区外室","briefing":"两条备用风路共用一个电机；空气穿过管道前，总会先扯动一片布帘。","objectives":["启用样本库升降台 → 负压病区外室的临时入口并进入秘室。","击败双蛇。看布帘选择低流速分区，趁两侧风囊交换时从清洁射线上开火。","目标达成后成功撤离。"],"constraints":["在本图无人生还 5 档完成。","首通撤离后，同一入口在本旅程永久开放。","地表首领与秘室首领独立计数，返程由原入口回到地表。","风向有布帘和地面气纹两种预告。"],"clues":[],"solution":[],"answer":"","rewards":["飓风核心 ×8","强化保护卡 ×50","翼芯弹 ×450 发（专枪可选强化弹）","赫尔墨斯·翼刃 +80 ×1","外室首领房永久开放"]},{"chapter":6,"kind":"puzzle","title":"镜中处方","location":"临床药剂库 · 配药走廊","briefing":"晚班的处方纸从背面复印。镜子还在，按当天的剂量校对才能拿到封存码。","objectives":["读出复印处方在镜中的给药顺序，查表输入三位剂量码。","目标达成后成功撤离。"],"constraints":["在本图无人生还 6 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"旧药柜 · 反印处方","text":"处方需在校对镜内阅读；案卷也可并排查看这两份证据。"},{"location":"洗手隔间 · 磨砂校对镜","text":"把处方放到镜位后，正向图样从左至右为 △、○、□。"},{"location":"发药窗口 · 当班剂量速查纸","text":"△→6，○→4，□→9。三项按处方顺序输入。"}],"solution":["在镜位使用反印处方。","以镜中正向图样 △、○、□ 读取。","查速查表得到 649。"],"answer":"649","rewards":["飓风核心 ×10","赫尔墨斯·面盔 +80 ×1","角色觉醒石 ×1"]},{"chapter":7,"kind":"gun","title":"停风时刻","location":"冷却塔守望者辖区","briefing":"冷凝器在霜气退开时露齿，换气的一拍足够栓动枪上膛。","objectives":["在两次不同施法窗口内，用 M24 各命中一次外露冷凝器。","用M24击败冷却塔守望者。","目标达成后成功撤离。"],"constraints":["在本图无人生还 7 档完成。","M24须造成该目标至少 80% 的玩家归属伤害并完成最后一击，计入该枪引发的延迟伤害。","出击时装备M24。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。","开枪太早打到外壳不会扣进度，冷凝器露出时有闪烁标和排气声。"],"clues":[],"solution":[],"answer":"","rewards":["飓风核心 ×12","强化保护卡 ×80","翼芯弹 ×750 发（专枪可选强化弹）","赫尔墨斯·疾使 +80 ×1"]},{"chapter":8,"kind":"defense","title":"无菌区","location":"二级生物封锁站 · 呼吸机房","briefing":"患者的气路还在运转。花医来取供氧管，先处置治疗窗口比盯着近身敌人更划算。","objectives":["启动后 90 秒内切断两次花医正在生效的治疗。","清理护卫并保住呼吸机。","目标达成后成功撤离。"],"constraints":["在本图无人生还 8 档完成。","空打未开治疗的花医不计进度；呼吸机损毁或超时都算本局目标失败。"],"clues":[],"solution":[],"answer":"","rewards":["飓风核心 ×15","强化保护卡 ×120",".45彩弹 ×600 发","翼芯弹 ×750 发（专枪可选强化弹）"]},{"chapter":9,"kind":"puzzle","title":"不存在的病人","location":"零号样本库 · 病历核验室","briefing":"三个记录有一个共用时间戳，但通风系统把设备信号登记成了给药。核对原件才能取回口令。","objectives":["确定被伪造的时间，输入当时的四位终端封存码。","目标达成后成功撤离。"],"constraints":["在本图无人生还 9 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"入口病历架 · 原始病历","text":"01:16：S17 在室；01:18：S17 转离；01:20：病房空置。"},{"location":"机柜间 · 双联登记纸","text":"原始风机表记：01:16 保持、01:18 停机、01:20 自动试转。配药副联只有 01:20 签名（身份 S17）。"},{"location":"封存台 · 时间对照封条","text":"判定规则：空床时若登记到向该患者给药且风机刚试转，给药登记作废，按该时刻查码。01:16→2940，01:18→2130，01:20→5078。"}],"solution":["01:20 病房已经空置，S17 却出现在配药副联。","同一时刻有风机试转，满足封条规定的两项条件。","查 01:20 对应 5078。"],"answer":"5078","rewards":["飓风核心 ×23","强化保护卡 ×150",".45彩弹 ×720 发","翼芯弹 ×900 发（专枪可选强化弹）"]},{"chapter":10,"kind":"boss","title":"赫尔墨斯「百息」","location":"零号样本库检修入口 → 核心机房","briefing":"备用肺存着误归档录音。越拖越难打，先找供能侧，才有机会结束回流。","objectives":["清完本图的全部地表首领。","启用零号样本库检修入口 → 核心机房的临时入口并进入秘室。","根据管道箭头和两侧标记确定当轮供能方向，在换气时切断备用肺回流，击败百息。","目标达成后成功撤离。"],"constraints":["在本图无人生还 10 档完成。","首通撤离后，同一入口在本旅程永久开放。","地表首领与秘室首领独立计数，返程由原入口回到地表。","只有箭头指向的供能侧可在当前窗口切断，另一侧留作下轮。"],"clues":[],"solution":[],"answer":"","rewards":["飓风核心 ×40","强化保护卡 ×200",".45彩弹 ×960 发","翼芯弹 ×1200 发（专枪可选强化弹）","赫尔墨斯·胸甲 +80 ×1","内室首领房永久开放","角色觉醒石 ×2","深舱锁芯 ×1"]}]},{"id":"harbor","name":"赤港货运区","station":"宙斯","element":"雷电","story":"赤海号以空船申报，吃水线却超过满载。追查一张单证的改号记录，区分真实货物与封港后补填的假记录。","signal":"海关联单｜原回执承认收到返航呼号；空载与未收到均为事后补填。","missions":[{"chapter":1,"kind":"puzzle","title":"空载申报","location":"六号保税仓 · 地磅作业区","briefing":"同型货柜按空箱报关，但只有一只压在地磅上。先算货物净重，再查货号。","objectives":["输入藏进空箱的四位货号。","目标达成后成功撤离。"],"constraints":["在本图无人生还 1 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"地磅岗亭 · 称重小票","text":"标有试压标签的 B 型柜实测总重 8.2 吨。"},{"location":"靠墙重标架 · 箱型皮重表","text":"A 型空箱 1.8 吨；B 型空箱 2.2 吨；C 型空箱 2.7 吨。"},{"location":"放行窗 · 批次货号表","text":"净重 5.5 吨→3127，6.0 吨→4051，6.4 吨→6702。"}],"solution":["找到 B 型的空柜皮重 2.2 吨。","8.2−2.2=6.0 吨。","按净重查号，输入 4051。"],"answer":"4051","rewards":["雷电核心 ×2","强化保护卡 ×10","5.56mm彩弹 ×180 发"]},{"chapter":2,"kind":"gun","title":"海关抽检","location":"海关货场","briefing":"拖车手把货柜当盾。观察地面的拖痕，把直冲引到限位挡块，侧甲就会向外翻。","objectives":["利用挡块制造伤害窗口；挡块前有靠岸箭头，撞击声后可转到侧面。","用SKS击败装甲拖车手。","目标达成后成功撤离。"],"constraints":["在本图无人生还 2 档完成。","SKS须造成该目标至少 80% 的玩家归属伤害并完成最后一击，计入该枪引发的延迟伤害。","出击时装备SKS。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。","限位挡块不限使用次数，侧甲窗口是反制机会。"],"clues":[],"solution":[],"answer":"","rewards":["雷电核心 ×3","强化保护卡 ×20","5.56mm彩弹 ×360 发"]},{"chapter":3,"kind":"puzzle","title":"掉包的铅封","location":"赤港海关大楼 · 吊机调度办公室","briefing":"有人用近似铅封调包了压载货箱。只有查对航次、潮窗和封口，调度吊机会动。","objectives":["找出真箱，按两位箱位＋一位堆层的格式输入。","目标达成后成功撤离。"],"constraints":["在本图无人生还 3 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。","正确提交后吊机会吊离目标柜。现场轨道暂时封闭，等待警示解除再穿过。"],"clues":[{"location":"海关受理窗 · 原申报附联","text":"报关正本是 H31 航次，限定涨潮窗靠泊。"},{"location":"通道验封架 · 实物拓印纸","text":"真铅封的缺口在西边。边角有 W 缺口的封条才符合原拓印。"},{"location":"吊机值班台 · 堆位工作表","text":"06 位 2 层 H31／涨潮／西，04 位 3 层 H31／涨潮／东，01 位 2 层 H31／退潮／西，08 位 4 层 H27／涨潮／西。"}],"solution":["按 H31、涨潮保留 06/2 和 04/3。","查缺口朝西，留下 06 位 2 层。","补齐两位箱位得到 062。"],"answer":"062","rewards":["雷电核心 ×5"]},{"chapter":4,"kind":"defense","title":"悬吊作业","location":"码头吊装区","briefing":"移开重箱才能看见下舱梯。落在哪一条轨，下一波就从另一侧来。","objectives":["保住配电柜并完成三次吊运。","在每次吊运预告期选择左轨或右轨作落点，利用新掩体守下一轮。","目标达成后成功撤离。"],"constraints":["在本图无人生还 4 档完成。","已落箱的轨段不可再选；吊运预告的落点标有斜线，角色需离开再按确认。配电柜被摧毁即失败。"],"clues":[],"solution":[],"answer":"","rewards":["雷电核心 ×7","宙斯·腿甲 +80 ×1"]},{"chapter":5,"kind":"boss","title":"宙斯「执链者」","location":"赤海号船长室舱梯 → 下层货舱","briefing":"下层货舱的吊链无需工人就会收卷。留意影子变短的位置，那是它下一次重击的落点。","objectives":["启用赤海号船长室舱梯 → 下层货舱的临时入口并进入秘室。","把吊锤诱到可破坏的绝缘护板，借开出的射位击败执链者。","目标达成后成功撤离。"],"constraints":["在本图无人生还 5 档完成。","首通撤离后，同一入口在本旅程永久开放。","地表首领与秘室首领独立计数，返程由原入口回到地表。","吊链绷紧、影子收束两个信号同时出现，先让出落点再贴回掩体。"],"clues":[],"solution":[],"answer":"","rewards":["雷电核心 ×8","强化保护卡 ×50","霆芯弹 ×540 发（专枪可选强化弹）","宙斯·霆锤 +80 ×1","外室首领房永久开放"]},{"chapter":6,"kind":"puzzle","title":"被拆开的提单","location":"赤海号船长室 · 三联单保管区","briefing":"三联单留下了两个旧号。要找的是修改生效前最后盖章、还能对上货主联撕口的那张。","objectives":["核对提单沿边和时间，读出原始三位舱号。","目标达成后成功撤离。"],"constraints":["在本图无人生还 6 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"海图柜 · 货主存联","text":"货主联撕口从左至右是大齿、小齿、大齿；船长联应当同形。"},{"location":"航海桌 · 换单日志","text":"编号修改于 22:10 生效；取生效前最后盖章的符合联。"},{"location":"存档架 · 候选盖章副联","text":"23:00 大小大→816；22:08 大小大→371；22:05 大小大→595；22:09 小大小→402。"}],"solution":["先排除 22:10 后签发的 23:00 副联，再排除撕边小大小的 22:09 副联。","在两个合格副联中，22:08 比 22:05 晚。","读 22:08 副联的 371。"],"answer":"371","rewards":["雷电核心 ×10","宙斯·面盔 +80 ×1","角色觉醒石 ×1"]},{"chapter":7,"kind":"gun","title":"海上禁运","location":"赤海号泊位","briefing":"舰长会轮流开启岸侧和舱侧的信号器。连续压制要留出下一台亮起时的弹量。","objectives":["在两个不同的呼叫窗口内，用 M249 各击毁一台已启动的呼叫器。","用M249击败赤海舰长。","目标达成后成功撤离。"],"constraints":["在本图无人生还 7 档完成。","M249须造成该目标至少 80% 的玩家归属伤害并完成最后一击，计入该枪引发的延迟伤害。","出击时装备M249。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。","未启动的呼叫器不计入，两个窗口必须在本局击杀前达成。"],"clues":[],"solution":[],"answer":"","rewards":["雷电核心 ×12","强化保护卡 ×80","霆芯弹 ×900 发（专枪可选强化弹）","宙斯·雷轴 +80 ×1"]},{"chapter":8,"kind":"defense","title":"雷轨封舱","location":"货运铁路信号楼 · 三轨廊","briefing":"三条货轨交替通电。信号楼的表针会从当前轨扫向下一条轨，给防守留出一次换位。","objectives":["守过三轮混编部队；每轮清完标记敌人后才能换下一轮。","按配电表离开即将带电的货轨，使用轨旁绝缘岛转移。","目标达成后成功撤离。"],"constraints":["在本图无人生还 8 档完成。","每轮只给一条轨供电，绝缘岛永远可达。第三轮同时出现远程武装和深层变种。"],"clues":[],"solution":[],"answer":"","rewards":["雷电核心 ×15","强化保护卡 ×120","5.56mm彩弹 ×900 发","霆芯弹 ×900 发（专枪可选强化弹）"]},{"chapter":9,"kind":"puzzle","title":"最后一吨","location":"保税仓账房 · 地磅档案廊","briefing":"压载系统锁着真实舱单。扣掉最轻的空载校准之后，还要扣掉渗进货舱的水重。","objectives":["按计量器要求，以公斤输入四位真实货重。","目标达成后成功撤离。"],"constraints":["在本图无人生还 9 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"稽核台 · 本航次总重票","text":"卸水前总重 6020 公斤。"},{"location":"工具间 · 空舱校准纸","text":"空载校准为 4830 公斤。左、右舱均已包含在总重，无须分两次相减。"},{"location":"窗边管线架 · 进水修正票","text":"注水箱入舱 190 公斤。真实货重＝总重−空载校准−进水，输入四位公斤数。"}],"solution":["6020−4830=1190 公斤。","再扣除 190 公斤水重，得到 1000。","输入 1000。"],"answer":"1000","rewards":["雷电核心 ×23","强化保护卡 ×150","5.56mm彩弹 ×1080 发","霆芯弹 ×1080 发（专枪可选强化弹）"]},{"chapter":10,"kind":"boss","title":"宙斯「百臂」","location":"赤海号后舱入口 → 压载舱","briefing":"百臂把吊装日志写进了自己的调度轮次。它放下的箱子，下一轮能替你挡一次电弧。","objectives":["清完本图的全部地表首领。","启用赤海号后舱入口 → 压载舱的临时入口并进入秘室。","识别吊具落箱与电轨交替的提示，利用上轮落下的箱子躲开电轨，击败百臂。","目标达成后成功撤离。"],"constraints":["在本图无人生还 10 档完成。","首通撤离后，同一入口在本旅程永久开放。","地表首领与秘室首领独立计数，返程由原入口回到地表。","至少保留一处楼梯作返程。先完成地表任务，舱盖才会接受本章通行。"],"clues":[],"solution":[],"answer":"","rewards":["雷电核心 ×40","强化保护卡 ×200","5.56mm彩弹 ×1440 发","霆芯弹 ×1440 发（专枪可选强化弹）","宙斯·胸甲 +80 ×1","内室首领房永久开放","角色觉醒石 ×2","深舱锁芯 ×1"]}]},{"id":"hell","name":"地狱·炼狱禁区","station":"赫淮斯托斯","element":"火焰","story":"封炉令签过、最后一炉却还在浇。工人把未经改动的识别表做成耐火刻牌，只有找到原工序才能对上那一炉。","signal":"炉工交班记录｜接收机的识别表在最后一炉更换。原刻牌故意留在炉心。","missions":[{"chapter":1,"kind":"puzzle","title":"错日炉票","location":"三号焦化厂 · 发票与冷却廊","briefing":"夜班跨了午夜。找停炉之后最早的一次新开工，辨清其炉次。","objectives":["输入停炉后第一炉的三位炉次编号。","目标达成后成功撤离。"],"constraints":["在本图无人生还 1 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"焦化入口 · 封炉签注","text":"停止开炉时间：14 日 23:40。以开始浇铸的时间判断炉次。"},{"location":"登记室 · 倒班日期牌","text":"日期以午夜 00:00 递增，夜班名称仍沿用开班当天。以下记录用实际开炉日期。"},{"location":"冷却架 · 留样炉次抄件","text":"14 日 23:22→116；15 日 00:05→128；15 日 00:47→133；14 日 23:35→121。"}],"solution":["先排除 14 日 23:40 以前的两炉。","15 日 00:05 比同日 00:47 早，因此是第一炉。","输入 128。"],"answer":"128","rewards":["火焰核心 ×2","强化保护卡 ×10","7.62 NATO彩弹 ×120 发"]},{"chapter":2,"kind":"gun","title":"炉前验收","location":"焚炉暴君辖区","briefing":"旁路阀能暂时压低炉甲热度。挑它转身吐火后的空档拉阀，既能避开喷口又能看清接缝。","objectives":["使用旁路阀获得炉甲接缝窗口，优先从有冷却沟隔开的方向输出。","用UMP45击败焚炉暴君。","目标达成后成功撤离。"],"constraints":["在本图无人生还 2 档完成。","UMP45须造成该目标至少 80% 的玩家归属伤害并完成最后一击，计入该枪引发的延迟伤害。","出击时装备UMP45。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。","开阀是破甲手段，无额外必做命中数。"],"clues":[],"solution":[],"answer":"","rewards":["火焰核心 ×3","强化保护卡 ×20","7.62 NATO彩弹 ×240 发"]},{"chapter":3,"kind":"puzzle","title":"裂纹倒模","location":"东方铁砧厂 · 脱模工位","briefing":"反面铸模的齿纹与成品左右相反。把三张工序卡连回对应的模座。","objectives":["按脱模先后顺序输入对应模座的三位序号。","目标达成后成功撤离。"],"constraints":["在本图无人生还 3 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"工具领料台 · 正面工票","text":"成品纹样按脱模先后记作 ▷、○、◁。每次脱模只使用一座模。"},{"location":"翻模架 · 镜向说明","text":"左右反拿会变成相反箭头，圆形不变。模座刻的是倒模方向。"},{"location":"脱模出口 · 机座登记表","text":"模座 4 刻 ○，模座 7 刻 ▷，模座 2 刻 ◁。"}],"solution":["把工票的三个图样依次镜向成 ◁、○、▷。","对应模座 2、4、7。","按照脱模顺序输入 247。"],"answer":"247","rewards":["火焰核心 ×5"]},{"chapter":4,"kind":"defense","title":"保住冷砧","location":"热交换冷却库 · 双冷砧作业间","briefing":"厂里只剩两座可运转冷砧。左边近门，右边进水更快，可视受敌方向换一座守。","objectives":["启动三轮防守，至少保护一座冷砧不断线。","第三轮结束前在完好冷砧完成一次手动冷却。","目标达成后成功撤离。"],"constraints":["在本图无人生还 4 档完成。","两座均报废即失败；手动冷却时可离开操作台保命，松手不清空已累积进度。"],"clues":[],"solution":[],"answer":"","rewards":["火焰核心 ×7","赫淮斯托斯·腿甲 +80 ×1"]},{"chapter":5,"kind":"boss","title":"赫淮斯托斯「独眼炉匠」","location":"中央铸炉检修梯 → 铸炉检修室","briefing":"炉匠把每一步落锤当成校准。它面罩正对的方向有醒目的白痕，冷砧能承受重锤并震碎炉甲。","objectives":["启用中央铸炉检修梯 → 铸炉检修室的临时入口并进入秘室。","让炉匠的举锤重击砸中任一完好的冷砧，在炉甲开裂时击败它。","目标达成后成功撤离。"],"constraints":["在本图无人生还 5 档完成。","首通撤离后，同一入口在本旅程永久开放。","地表首领与秘室首领独立计数，返程由原入口回到地表。","冷砧的砧面轮廓清楚。砧面破裂前可以重复利用。"],"clues":[],"solution":[],"answer":"","rewards":["火焰核心 ×8","强化保护卡 ×50","炉芯弹 ×360 发（专枪可选强化弹）","赫淮斯托斯·砧斧 +80 ×1","外室首领房永久开放"]},{"chapter":6,"kind":"puzzle","title":"炉次敲击表","location":"炼狱中央铸炉 · 炉前走廊","briefing":"工人按顺序用三组敲击留班号。机器也会震，读两次长停顿切分的数据。","objectives":["把三段工人敲击依次换成数字，输入门码。","目标达成后成功撤离。"],"constraints":["在本图无人生还 6 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"警铃口 · 工票边注","text":"长停顿用于分组三段，录音里的机械嗡声不用计入。"},{"location":"记录墙 · 声纹记录纸","text":"短短长 ∣ 长短 ∣ 短长短。细划是短敲、粗划是长敲，竖线是停顿。"},{"location":"炉台侧门 · 班组节奏对照","text":"短短长→4；短长短→3；长短→9；短长长→6。"}],"solution":["沿两处长停顿切成三组。","三组依次换成 4、9、3。","输入 493，可以只凭声纹完成。"],"answer":"493","rewards":["火焰核心 ×10","赫淮斯托斯·面盔 +80 ×1","角色觉醒石 ×1"]},{"chapter":7,"kind":"gun","title":"压住炉火","location":"中央铸炉检修梯 → 铸炉检修室","briefing":"炉匠把炉料倒进两个独立工位。看见钳口分开再打模具，早一拍只会打在隔热罩上。","objectives":["在两个不同浇铸窗口内，用 M4A1 分别击破一次外露模具。","用M4A1击败独眼炉匠。","目标达成后成功撤离。"],"constraints":["在本图无人生还 7 档完成。","M4A1须造成该目标至少 80% 的玩家归属伤害并完成最后一击，计入该枪引发的延迟伤害。","出击时装备M4A1。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。","先完成两次浇铸命中再击杀。"],"clues":[],"solution":[],"answer":"","rewards":["火焰核心 ×12","强化保护卡 ×80","炉芯弹 ×600 发（专枪可选强化弹）","赫淮斯托斯·炉脊 +80 ×1"]},{"chapter":8,"kind":"defense","title":"双炉同温","location":"炉前操作桥","briefing":"两侧炉口在同一高度，往哪边补冷却直接关系到桥面哪块能站。","objectives":["用两个阀让东西炉的温差保持在 15℃ 以内，累计连续 45 秒。","应对升温时刷出的敌人，同时在阀之间保护走位。","目标达成后成功撤离。"],"constraints":["在本图无人生还 8 档完成。","温差越界则 45 秒连续计时归零，任务可重试；两炉过热到红线并保持 8 秒则本局失败。"],"clues":[],"solution":[],"answer":"","rewards":["火焰核心 ×15","强化保护卡 ×120","7.62 NATO彩弹 ×600 发","炉芯弹 ×600 发（专枪可选强化弹）"]},{"chapter":9,"kind":"puzzle","title":"谁签了封炉令","location":"黑曜档案楼 · 三室复核区","briefing":"三个封炉令的印都是真的，但只有一张来自最后收到口令的班次，且在补签前已登记。","objectives":["筛出真实封炉令的档案编号。","目标达成后成功撤离。"],"constraints":["在本图无人生还 9 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"检印墙 · 真印磨损拓片","text":"封港前使用的旧印右下缺一角，完整印及左下缺角均不符。"},{"location":"纸库 · 批次时间账","text":"合格纸批必须为 7B，登记早于 23:45。23:45 开始补签打印。"},{"location":"归档室 · 编目原件","text":"6074：右缺／7B／23:39；5830：右缺／7B／23:48；3101：左缺／7B／23:33；2960：右缺／7A／23:39。"}],"solution":["右缺保留 6074、5830、2960。","7B 排除 2960，早于 23:45 排除 5830。","合格档案是 6074。"],"answer":"6074","rewards":["火焰核心 ×23","强化保护卡 ×150","7.62 NATO彩弹 ×720 发","炉芯弹 ×720 发（专枪可选强化弹）"]},{"chapter":10,"kind":"boss","title":"赫淮斯托斯「铸日者」","location":"铸炉下沉作业台 → 炉心","briefing":"最后一件工件还在炉沟里。管沟开闸时会截断浇料，铸日者被迫用剩下的工具攻击。","objectives":["清完本图的全部地表首领。","启用铸炉下沉作业台 → 炉心的临时入口并进入秘室。","利用冷却沟在浇铸时断流改变它下一轮武器，读重锤和长钳的不同预告，击败铸日者。","目标达成后成功撤离。"],"constraints":["在本图无人生还 10 档完成。","首通撤离后，同一入口在本旅程永久开放。","地表首领与秘室首领独立计数，返程由原入口回到地表。","重锤打近处扇区，长钳扫过较远窄道；斜纹与声响均可辨认。"],"clues":[],"solution":[],"answer":"","rewards":["火焰核心 ×40","强化保护卡 ×200","7.62 NATO彩弹 ×960 发","炉芯弹 ×960 发（专枪可选强化弹）","赫淮斯托斯·胸甲 +80 ×1","内室首领房永久开放","角色觉醒石 ×2","深舱锁芯 ×1"]}]},{"id":"heaven","name":"天堂·天穹圣域","station":"倪克斯","element":"暗黑","story":"天穹档案库删掉了一分钟的阴影记录。镜背底片一直保留正本，顺着断掉的一分钟，可以还原是谁篡改了接收端。","signal":"镜背原始录音｜返航船的口令一直正确。被改动的是港内接收机的识别表。","missions":[{"chapter":1,"kind":"puzzle","title":"页边暗字","location":"永昼密封档案库 · 校验台","briefing":"台灯下同页能读出几个编号。按照档案验证方式投光，正确编号只有一个。","objectives":["确认正本档案编号，在校验台输入三位编号。","目标达成后成功撤离。"],"constraints":["在本图无人生还 1 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"文书台 · 页边透光片","text":"左缺口页呈现 681 或 705；右缺口页呈现 368 或 142。确切号码看投光角。"},{"location":"窗下墙 · 正本夹装纸","text":"正本页边缺口在右，受光从数字左侧投射。"},{"location":"暗台 · 投光读数记录","text":"左缺口：左照 681、右照 705。右缺口：左照 368、右照 142。可旋灯验证。"}],"solution":["先选右缺口页，候选是 368、142。","按夹装纸从数字之左投光。","右缺口在左照下是 368。"],"answer":"368","rewards":["暗黑核心 ×2","强化保护卡 ×10",".50 BMG彩弹 ×36 发"]},{"chapter":2,"kind":"gun","title":"观测误差","location":"雷暴先知辖区","briefing":"先知蓄力让裸露导体从壳里冒出。铜线先闪，导体随后才能命中。","objectives":["在任一预告窗口用莫辛命中一次裸露导体。","用莫辛步枪击败雷暴先知。","目标达成后成功撤离。"],"constraints":["在本图无人生还 2 档完成。","莫辛步枪须造成该目标至少 80% 的玩家归属伤害并完成最后一击，计入该枪引发的延迟伤害。","出击时装备莫辛步枪。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。","目标先亮条纹再露出实体，预告期本身不算命中窗口。"],"clues":[],"solution":[],"answer":"","rewards":["暗黑核心 ×3","强化保护卡 ×20",".50 BMG彩弹 ×72 发"]},{"chapter":3,"kind":"puzzle","title":"失去的一分钟","location":"星轨第一观测台 · 校时环廊","briefing":"两座桥的仪表都保留那一刻，观测大厅只删了它的记录。把两只偏差钟先调到同一时间标准。","objectives":["还原共同缺失的一分钟，输入四位时间。","目标达成后成功撤离。"],"constraints":["在本图无人生还 3 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"西门时钟 · 快钟注记","text":"西桥最后一个有影子峰值的钟面为 04:17；这台钟始终快 2 分钟。"},{"location":"东门信号盒 · 慢钟注记","text":"东桥最后一个同信号峰值的钟面为 04:13；这台钟始终慢 2 分钟。"},{"location":"观测桌 · 主站记录","text":"原始序列 04:14、[删去一条]、04:16。请按 HHMM 输入峰值对应的缺失时刻。"}],"solution":["西桥 04:17 减两分钟，换成 04:15。","东桥 04:13 加两分钟，也得到 04:15。","印证主站缺少这一分钟，输入 0415。"],"answer":"0415","rewards":["暗黑核心 ×5"]},{"chapter":4,"kind":"defense","title":"三束见证光","location":"棱光通讯研究室 · 三面遮光板大厅","briefing":"扫描一旦停住就要重来。转遮光板时，要留给记录仪一束光，还要给自己留一个不会被扫到的射位。","objectives":["完成三轮扫描，每轮只可调整指定遮光板一次。","让记录仪在每轮累计接收到 12 秒扫描光，并抵御入侵者。","目标达成后成功撤离。"],"constraints":["在本图无人生还 4 档完成。","可利用两个安全射位；记录仪被摧毁即失败。每轮提示板面缺口与光束投影。"],"clues":[],"solution":[],"answer":"","rewards":["暗黑核心 ×7","倪克斯·腿甲 +80 ×1"]},{"chapter":5,"kind":"boss","title":"倪克斯「百眼」","location":"棱镜裁决高塔镜门 → 镜背前庭","briefing":"一排眼睛会提前张开，在地上留下准线。移动影墙能挡住一条准线，其他方向需自己规避。","objectives":["启用棱镜裁决高塔镜门 → 镜背前庭的临时入口并进入秘室。","借眼列方向提前推移影墙，利用被遮挡的射线制造反击窗口，击败百眼。","目标达成后成功撤离。"],"constraints":["在本图无人生还 5 档完成。","首通撤离后，同一入口在本旅程永久开放。","地表首领与秘室首领独立计数，返程由原入口回到地表。","影墙停到凹轨才能锁住，没对齐时不会遮住眼列。"],"clues":[],"solution":[],"answer":"","rewards":["暗黑核心 ×8","强化保护卡 ×50","夜芯弹 ×108 发（专枪可选强化弹）","倪克斯·夜镰 +80 ×1","外室首领房永久开放"]},{"chapter":6,"kind":"puzzle","title":"镜背签名","location":"云阶典藏馆 · 两处冲印台与验片桌","briefing":"两幅底片分别从不同侧冲出来。把两张都按缺口定向，找它们共同保留的唯一星位。","objectives":["校准底片，读取唯一重合星位的四位编号。","目标达成后成功撤离。"],"constraints":["在本图无人生还 6 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"东冲印台 · 正放底片","text":"箭头朝北时亮点位于 A1、B2、C3。"},{"location":"西冲印台 · 倒放底片","text":"缺口朝南时，在验片桌固定坐标上看到 C1、B2、A2。先把纸转正再比对。"},{"location":"验片桌 · 三乘三对位卡","text":"验片桌左上 A1、右下 C3。把第二张转 180° 使缺口朝北，使用同一桌面格号。格表为 A1→3902，B2→4416，C3→6021。"}],"solution":["把第二张转 180°：C1→A3、B2→B2、A2→C2。","与第一张 A1、B2、C3 比较，唯一重合星位是 B2。","查 B2 对应的 4416 并提交。"],"answer":"4416","rewards":["暗黑核心 ×10","倪克斯·面盔 +80 ×1","角色觉醒石 ×1"]},{"chapter":7,"kind":"gun","title":"翼根证词","location":"天穹裁决庭院","briefing":"在二形态张开翼甲时，翼根会先于护面发亮。留住一发，用它制造后续输出窗口。","objectives":["用 M82 在二形态至少命中一次翼根并触发破甲。","用M82击败米迦勒。","目标达成后成功撤离。"],"constraints":["在本图无人生还 7 档完成。","M82须造成该目标至少 80% 的玩家归属伤害并完成最后一击，计入该枪引发的延迟伤害。","出击时装备M82。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。","伤害归属跨米迦勒两形态合并计算，其他天穹首领不限枪。"],"clues":[],"solution":[],"answer":"","rewards":["暗黑核心 ×12","强化保护卡 ×80","夜芯弹 ×180 发（专枪可选强化弹）","倪克斯·晦星 +80 ×1"]},{"chapter":8,"kind":"defense","title":"守夜轮值","location":"夜间观测厅","briefing":"普通灯火看不见无实体目标；轮换开灯让它们临时显形，但那片灯同时会把射位暴露给敌人。","objectives":["选择夜间部署，守完三波实体与虚化敌人。","切换两侧观测灯照出虚化敌人的实体窗口，保持中央记录灯存活。","目标达成后成功撤离。"],"constraints":["在本图无人生还 8 档完成。","仅夜间计入任务进度；中央记录灯损毁即失败。每次换灯事件同步给出轮廓和地面纹形。"],"clues":[],"solution":[],"answer":"","rewards":["暗黑核心 ×15","强化保护卡 ×120",".50 BMG彩弹 ×180 发","夜芯弹 ×180 发（专枪可选强化弹）"]},{"chapter":9,"kind":"puzzle","title":"第六份记录","location":"圣域中央议事厅 · 三段档案环廊","briefing":"镜背有六份记录，其中一份出自补写员。用原件与座次把正确的四位口令拼出来。","objectives":["排除补写记录，分别读取最先和最后的有效记录，拼成四位口令。","目标达成后成功撤离。"],"constraints":["在本图无人生还 9 档完成。","三份证据位于同一小区域内的三个不同交互点，读过后可在任务页重看。","同局固定一个答案，可重复输入；累计第三次输错触发一次局部巡逻警报。"],"clues":[{"location":"见证人走廊 · 座席表","text":"正式记录席仅甲、乙、丙、丁、戊；旁听己无权盖记录章。"},{"location":"盖章廊 · 盖章顺序登记","text":"04:11/己/50，04:13/丁/27，04:14/乙/04，04:15/甲/81，04:16/丙/30，04:18/戊/56。"},{"location":"门验台 · 口令复核便笺","text":"只按正式席记录的盖章时间，读最先和最后两张的页边两位数字，先最早后最晚。"}],"solution":["旁听席的 04:11/己 排除。","最早的正式记录为丁的 27，最晚为戊的 56。","按顺序拼成 2756。"],"answer":"2756","rewards":["暗黑核心 ×23","强化保护卡 ×150",".50 BMG彩弹 ×216 发","夜芯弹 ×216 发（专枪可选强化弹）"]},{"chapter":10,"kind":"boss","title":"倪克斯「无冕星」","location":"议事厅内镜门 → 镜背内庭","briefing":"阵地把你上一轮的脚步投成一条待重播的光路。故意走边缘，把中央留作下一轮的安全地。","objectives":["清完本图的全部地表首领。","启用议事厅内镜门 → 镜背内庭的临时入口并进入秘室。","提前把移动轨迹留在预定区域，下一轮躲开重播光路并击败无冕星；结案后回港收听原始封港录音。","目标达成后成功撤离。"],"constraints":["在本图无人生还 10 档完成。","首通撤离后，同一入口在本旅程永久开放。","地表首领与秘室首领独立计数，返程由原入口回到地表。","光路有地表轮廓和倒数亮点。首领击败后可以从原镜门离场。"],"clues":[],"solution":[],"answer":"","rewards":["暗黑核心 ×40","强化保护卡 ×200",".50 BMG彩弹 ×288 发","夜芯弹 ×288 发（专枪可选强化弹）","倪克斯·胸甲 +80 ×1","内室首领房永久开放","角色觉醒石 ×2","深舱锁芯 ×1"]}]}]}</script>
+<script id="migration-052" type="application/json">{"dam":{"2":{"constraints":{"可使用已强化的指定枪，其他敌人不限武器；任务栏实时显示伤害占比和机关进度。":"出击时装备R870。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。"}},"3":{"rewards":{"闸工胸甲图纸":null}},"4":{"rewards":{"波塞冬·腿甲制造图":null,"潮芯弹配方":null}},"5":{"rewards":{"波塞冬·潮叉制造图":null}},"6":{"rewards":{"波塞冬·面盔制造图":null}},"7":{"constraints":{"可使用已强化的指定枪，其他敌人不限武器；任务栏实时显示伤害占比和机关进度。":"出击时装备莫辛步枪。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。"},"rewards":{"波塞冬·碎潮制造图":null}},"10":{"rewards":{"波塞冬·胸甲制造图":null}}},"lab":{"2":{"constraints":{"可使用已强化的指定枪，其他敌人不限武器；任务栏实时显示伤害占比和机关进度。":"出击时装备MP5。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。"}},"3":{"rewards":{"巡检狙镜图纸":null,"隔离胸甲图纸":null}},"4":{"rewards":{"赫尔墨斯·腿甲制造图":null,"翼芯弹配方":null}},"5":{"rewards":{"赫尔墨斯·翼刃制造图":null}},"6":{"rewards":{"赫尔墨斯·面盔制造图":null}},"7":{"constraints":{"可使用已强化的指定枪，其他敌人不限武器；任务栏实时显示伤害占比和机关进度。":"出击时装备M24。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。"},"rewards":{"赫尔墨斯·疾使制造图":null}},"10":{"rewards":{"赫尔墨斯·胸甲制造图":null}}},"harbor":{"2":{"constraints":{"可使用已强化的指定枪，其他敌人不限武器；任务栏实时显示伤害占比和机关进度。":"出击时装备SKS。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。"}},"3":{"rewards":{"绞盘供弹器图纸":null}},"4":{"rewards":{"宙斯·腿甲制造图":null,"霆芯弹配方":null}},"5":{"rewards":{"宙斯·霆锤制造图":null}},"6":{"rewards":{"宙斯·面盔制造图":null}},"7":{"constraints":{"可使用已强化的指定枪，其他敌人不限武器；任务栏实时显示伤害占比和机关进度。":"出击时装备M249。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。"},"rewards":{"宙斯·雷轴制造图":null}},"10":{"rewards":{"宙斯·胸甲制造图":null}}},"hell":{"2":{"constraints":{"可使用已强化的指定枪，其他敌人不限武器；任务栏实时显示伤害占比和机关进度。":"出击时装备UMP45。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。"}},"3":{"rewards":{"退炉束口图纸":null}},"4":{"rewards":{"赫淮斯托斯·腿甲制造图":null,"炉芯弹配方":null}},"5":{"rewards":{"赫淮斯托斯·砧斧制造图":null}},"6":{"rewards":{"赫淮斯托斯·面盔制造图":null}},"7":{"constraints":{"可使用已强化的指定枪，其他敌人不限武器；任务栏实时显示伤害占比和机关进度。":"出击时装备M4A1。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。"},"rewards":{"赫淮斯托斯·炉脊制造图":null}},"10":{"rewards":{"赫淮斯托斯·胸甲制造图":null}}},"heaven":{"2":{"constraints":{"可使用已强化的指定枪，其他敌人不限武器；任务栏实时显示伤害占比和机关进度。":"出击时装备莫辛步枪。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。"}},"3":{"rewards":{"校相握把图纸":null}},"4":{"rewards":{"倪克斯·腿甲制造图":null,"夜芯弹配方":null}},"5":{"rewards":{"倪克斯·夜镰制造图":null}},"6":{"rewards":{"倪克斯·面盔制造图":null}},"7":{"constraints":{"可使用已强化的指定枪，其他敌人不限武器；任务栏实时显示伤害占比和机关进度。":"出击时装备M82。从出击到撤离，仅可携带这一型号的武器。主副武器、背包、弹挂与保险箱均受检查。携带或中途拾取其他枪械、近战武器即判本章失败。丢弃后须下局重试。"},"rewards":{"倪克斯·晦星制造图":null}},"10":{"rewards":{"倪克斯·胸甲制造图":null}}}}</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const initial = JSON.parse(byId('initial-data').textContent);
+const migration052 = JSON.parse(byId('migration-052').textContent);
+const expectedRegions = initial.regions.map(region => region.id);
+const storageKey = 'aftertide-forge-mission-draft-v1';
+const titles = {puzzle:'解谜',gun:'限枪',defense:'地区挑战',boss:'首领'};
+function element(tag, className, content) {
+  const child = document.createElement(tag);
+  if (className) child.className = className;
+  if (content !== undefined) child.textContent = content;
+  return child;
+}
+const isTextList = value => Array.isArray(value) && value.every(line => typeof line === 'string');
+function valid(data) {
+  if (data?.schema_version !== 1 || typeof data.title !== 'string' || !Array.isArray(data.regions)) return false;
+  if (data.rules_revision !== undefined && (!Number.isSafeInteger(data.rules_revision) || data.rules_revision < 1)) return false;
+  const ids = new Set(data.regions.map(region => region?.id));
+  return ids.size === data.regions.length && expectedRegions.every(id => ids.has(id)) &&
+    data.regions.every(region => {
+      if (!region || !['id','name','station','element','story','signal'].every(key => typeof region[key] === 'string')) return false;
+      if (!Array.isArray(region.missions) || !region.missions.length) return false;
+      const chapters = new Set(region.missions.map(mission => mission?.chapter));
+      if (chapters.size !== region.missions.length) return false;
+      const original = initial.regions.find(candidate => candidate.id === region.id);
+      if (original && !original.missions.every(mission => chapters.has(mission.chapter))) return false;
+      return region.missions.every(mission =>
+        Number.isSafeInteger(mission?.chapter) && mission.chapter > 0 && Object.hasOwn(titles, mission.kind) &&
+        ['title','location','briefing','answer'].every(key => typeof mission[key] === 'string') &&
+        ['objectives','constraints','solution','rewards'].every(key => isTextList(mission[key])) &&
+        Array.isArray(mission.clues) && mission.clues.every(clue => typeof clue?.location === 'string' && typeof clue.text === 'string'));
+    });
+}
+function upgradeDefaults(draft) {
+  if ((draft.rules_revision ?? 1) >= 2) return false;
+  for (const region of draft.regions) {
+    if (!Object.hasOwn(migration052, region.id)) continue;
+    for (const mission of region.missions) {
+      const fields = migration052[region.id][mission.chapter];
+      if (!fields) continue;
+      for (const [field, changes] of Object.entries(fields)) {
+        for (const [oldLine, replacement] of Object.entries(changes)) {
+          const index = mission[field].indexOf(oldLine);
+          if (index < 0) continue;
+          if (replacement === null) mission[field].splice(index, 1);
+          else mission[field][index] = replacement;
+        }
+      }
+    }
+  }
+  draft.rules_revision = 2;
+  return true;
+}
+let data = structuredClone(initial);
+let selection = {region:expectedRegions[0],chapter:1};
+let editing = false;
+function tell(message, error = false) {
+  const status = byId('status');
+  status.textContent = message;
+  status.dataset.error = String(error);
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (valid(saved?.data)) {
+    data = saved.data;
+    if (data.regions.find(region => region.id === saved.selection?.region)?.missions.some(mission => mission.chapter === saved.selection.chapter)) selection = saved.selection;
+    if (upgradeDefaults(data)) save('已恢复草稿并更新旧版默认规则。');
+    else tell('已恢复此浏览器里的草稿。');
+  }
+} catch (_) { tell('浏览器无法读取本地草稿，仍可编辑并导出。'); }
+function save(message) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({data,selection}));
+    if (message) tell(message);
+  } catch (_) { tell('浏览器无法保存草稿，请使用「导出 JSON」。', true); }
+}
+function currentRegion() { return data.regions.find(region => region.id === selection.region); }
+function currentMission() { return currentRegion().missions.find(mission => mission.chapter === selection.chapter); }
+function select(region, chapter, focusId) {
+  selection = {region,chapter};
+  save();
+  render();
+  if (focusId) byId(focusId)?.focus({preventScroll:true});
+}
+function typeLabel(kind) {
+  const badge = element('span','type',titles[kind]);
+  badge.dataset.kind = kind;
+  return badge;
+}
+function addSection(parent, title, entries, listTag = 'ul', listClass = '') {
+  const section = element('section','section');
+  section.append(element('h3','',title));
+  const list = element(listTag,listClass);
+  for (const entry of entries.filter(line => line.trim())) list.append(element('li','',entry));
+  section.append(list);
+  parent.append(section);
+}
+function makeNav(region, mission) {
+  const regions = byId('regions');
+  const chapters = byId('chapters');
+  regions.replaceChildren();
+  chapters.replaceChildren();
+  for (const item of data.regions) {
+    const button = element('button','region-button');
+    button.type = 'button';
+    button.id = 'region-' + item.id;
+    button.setAttribute('aria-pressed',String(item.id === region.id));
+    button.append(element('span','',item.name),element('small','',item.station));
+    button.onclick = () => select(item.id,item.id === region.id ? mission.chapter : item.missions[0].chapter,button.id);
+    regions.append(button);
+  }
+  for (const item of region.missions) {
+    const button = element('button','chapter-button');
+    button.type = 'button';
+    button.id = 'chapter-' + item.chapter;
+    button.setAttribute('aria-current',String(item.chapter === mission.chapter));
+    button.append(element('span','chapter-number',String(item.chapter).padStart(2,'0')),element('span','chapter-title',item.title || '未命名'),typeLabel(item.kind));
+    button.onclick = () => select(region.id,item.chapter,button.id);
+    chapters.append(button);
+  }
+}
+function previewMission(region, mission) {
+  const preview = byId('preview');
+  const columns = element('div','section-grid');
+  addSection(columns,'行动目标',mission.objectives);
+  addSection(columns,'条件与结案',mission.constraints);
+  preview.replaceChildren(element('p','brief',mission.briefing),columns);
+  if (mission.kind === 'puzzle' || mission.clues.length) {
+    const evidence = element('details','evidence');
+    evidence.append(element('summary','','查看线索原文与解法'));
+    evidence.append(element('p','note','下面是一组示例。实装时，每趟行动会生成并保存本局的唯一解。'));
+    const clues = element('div','clue-grid');
+    for (const clue of mission.clues) {
+      const card = element('div','clue');
+      card.append(element('strong','',clue.location),document.createTextNode(clue.text));
+      clues.append(card);
+    }
+    evidence.append(clues);
+    addSection(evidence,'推导顺序',mission.solution,'ol');
+    if (mission.answer) evidence.append(element('p','answer','本例答案　'+mission.answer));
+    preview.append(evidence);
+  }
+  addSection(preview,'固定首通奖励',mission.rewards,'ul','reward-list');
+  if (mission.chapter === 10 && region.signal) preview.append(element('p','note',region.signal));
+}
+function editMission(mission) {
+  const editor = byId('editor');
+  editor.replaceChildren();
+  function field(parent, label, value, update, tag = 'input') {
+    const row = element('label','field',label);
+    const control = element(tag);
+    if (tag === 'select') for (const [key,title] of Object.entries(titles)) {
+      const option = element('option','',title);
+      option.value = key;
+      control.append(option);
+    }
+    control.value = value;
+    control.addEventListener('input',() => { update(control.value); save('已保存本地草稿。'); });
+    row.append(control);
+    parent.append(row);
+    return control;
+  }
+  function textField(parent,label,key,tag) { return field(parent,label,mission[key],value => { mission[key] = value; },tag); }
+  function listField(parent,label,key) { return field(parent,label,mission[key].join('\n'),value => { mission[key] = value.split('\n'); },'textarea'); }
+  const first = element('div','edit-grid');
+  textField(first,'任务名称','title').id = 'edit-title';
+  textField(first,'类型','kind','select');
+  editor.append(first);
+  textField(editor,'行动地点','location');
+  textField(editor,'简报','briefing','textarea');
+  const second = element('div','edit-grid');
+  listField(second,'行动目标（每行一项）','objectives');
+  listField(second,'条件与结案（每行一项）','constraints');
+  editor.append(second);
+  const evidence = element('section','edit-evidence');
+  evidence.append(element('h3','','线索与解法'));
+  evidence.append(element('p','note','每张纸条的位置和原文可单独修改。'));
+  mission.clues.forEach((clue,index) => {
+    const row = element('div','clue-editor');
+    const location = field(row,`线索 ${index + 1} 地点`,clue.location,value => { clue.location = value; });
+    location.id = 'clue-' + index;
+    field(row,'原文',clue.text,value => { clue.text = value; },'textarea');
+    const remove = element('button','action','删除');
+    remove.type = 'button';
+    remove.setAttribute('aria-label',`删除线索 ${index + 1}`);
+    remove.onclick = () => { mission.clues.splice(index,1); save('已删除此线索。'); editMission(mission); (byId('clue-'+index) || byId('add-clue')).focus(); };
+    row.append(remove);
+    evidence.append(row);
+  });
+  const add = element('button','action','＋ 添加线索');
+  add.type = 'button';
+  add.id = 'add-clue';
+  add.onclick = () => { mission.clues.push({location:'',text:''}); save('已添加空白线索。'); editMission(mission); byId('clue-' + (mission.clues.length - 1)).focus(); };
+  const actions = element('div','actions');
+  actions.append(add);
+  evidence.append(actions);
+  listField(evidence,'推导顺序（每行一步）','solution');
+  textField(evidence,'示例答案','answer');
+  editor.append(evidence);
+  listField(editor,'固定首通奖励（每行一项）','rewards');
+  const region = currentRegion();
+  const station = element('details','evidence');
+  station.append(element('summary','','编辑战区简介与终章录音'));
+  field(station,'战区简介',region.story,value => { region.story = value; },'textarea');
+  field(station,'终章录音',region.signal,value => { region.signal = value; },'textarea');
+  editor.append(station);
+}
+function render() {
+  const region = currentRegion();
+  const mission = currentMission();
+  makeNav(region,mission);
+  byId('region-summary').replaceChildren(element('h2','',`${region.name} · ${region.station}站`),element('p','',region.story));
+  byId('chapter-meta').replaceChildren(element('span','',`第 ${mission.chapter} 章`),typeLabel(mission.kind),element('span','',mission.location));
+  byId('chapter-heading').textContent = mission.title || '未命名任务';
+  const editButton = byId('edit-button');
+  editButton.textContent = editing ? '完成编辑' : '编辑本章';
+  editButton.classList.toggle('primary',editing);
+  editButton.setAttribute('aria-expanded',String(editing));
+  byId('preview').hidden = editing;
+  byId('editor').hidden = !editing;
+  if (editing) editMission(mission); else previewMission(region,mission);
+  const index = region.missions.indexOf(mission);
+  byId('prev').disabled = index === 0;
+  byId('next').disabled = index === region.missions.length - 1;
+}
+function stepChapter(offset) {
+  const missions = currentRegion().missions;
+  const next = missions[missions.indexOf(currentMission()) + offset];
+  if (next) select(selection.region,next.chapter,'chapter-'+next.chapter);
+}
+byId('prev').onclick = () => stepChapter(-1);
+byId('next').onclick = () => stepChapter(1);
+byId('edit-button').onclick = () => { editing = !editing; render(); if (editing) byId('edit-title').focus(); };
+byId('editor').addEventListener('submit',event => event.preventDefault());
+byId('export-button').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+  const link = element('a');
+  link.href = url;
+  link.download = '余潮信标-神铸站任务合集.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1500);
+  tell('已导出全部战区与任务。');
+};
+byId('import-button').onclick = () => byId('import-file').click();
+byId('import-file').onchange = async event => {
+  const input = event.target;
+  const file = input.files?.[0];
+  input.value = '';
+  if (!file) return;
+  try {
+    const incoming = JSON.parse(await file.text());
+    if (!valid(incoming)) throw new Error('schema');
+    if (JSON.stringify(data) !== JSON.stringify(initial) && !window.confirm('导入将替换当前草稿。确定继续？')) return;
+    const upgraded = upgradeDefaults(incoming);
+    data = incoming;
+    if (!currentRegion()?.missions.some(mission => mission.chapter === selection.chapter)) {
+      selection = {region:data.regions[0].id, chapter:data.regions[0].missions[0].chapter};
+    }
+    editing = false;
+    save(upgraded ? '已导入草稿并更新旧版默认规则。' : '已导入全部战区与任务。');
+    render();
+  } catch (_) { tell('导入失败，请选择由此任务合集导出的 JSON。',true); }
+};
+render();
+</script>
+</body>
+</html>

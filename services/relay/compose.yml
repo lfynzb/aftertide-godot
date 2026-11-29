@@ -1,0 +1,22 @@
+services:
+  relay:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${RELAY_PORT:-28740}:28740/udp"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /home/relay:size=32m,uid=10001,gid=10001
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 96
+    mem_limit: 384m
+    cpus: 1.0
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
